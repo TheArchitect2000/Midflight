@@ -1,0 +1,198 @@
+{
+ "both/seq/0.01": {
+  "unrescued": 0.012,
+  "escalation_rate": 0.842,
+  "accuracy": 0.716,
+  "gap_recovered": 1.0714285714285716,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 37.548693586698334,
+  "tau": 0.21267710275968812,
+  "mean_risk": 0.008860000000000002,
+  "frac_above_alpha": 0.27
+ },
+ "both/end_only/0.01": {
+  "unrescued": 0.018,
+  "escalation_rate": 0.752,
+  "accuracy": 0.716,
+  "gap_recovered": 1.0714285714285716,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.11764527246740371
+ },
+ "both/seq/0.05": {
+  "unrescued": 0.062,
+  "escalation_rate": 0.416,
+  "accuracy": 0.724,
+  "gap_recovered": 1.3571428571428585,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 56.15384615384615,
+  "tau": 0.621759783084848,
+  "mean_risk": 0.04734,
+  "frac_above_alpha": 0.28
+ },
+ "both/end_only/0.05": {
+  "unrescued": 0.06,
+  "escalation_rate": 0.392,
+  "accuracy": 0.734,
+  "gap_recovered": 1.714285714285717,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.41112527993903797
+ },
+ "both/seq/0.1": {
+  "unrescued": 0.11,
+  "escalation_rate": 0.262,
+  "accuracy": 0.72,
+  "gap_recovered": 1.214285714285715,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 60.33587786259542,
+  "tau": 0.7938485406300534,
+  "mean_risk": 0.09658000000000001,
+  "frac_above_alpha": 0.34
+ },
+ "both/end_only/0.1": {
+  "unrescued": 0.108,
+  "escalation_rate": 0.25,
+  "accuracy": 0.724,
+  "gap_recovered": 1.3571428571428585,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.6552869932984975
+ },
+ "geom/seq/0.01": {
+  "unrescued": 0.016,
+  "escalation_rate": 0.82,
+  "accuracy": 0.716,
+  "gap_recovered": 1.0714285714285716,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 36.37073170731707,
+  "tau": 0.2192099053380141,
+  "mean_risk": 0.00892,
+  "frac_above_alpha": 0.29
+ },
+ "geom/end_only/0.01": {
+  "unrescued": 0.014,
+  "escalation_rate": 0.766,
+  "accuracy": 0.714,
+  "gap_recovered": 1.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.11263192202952448
+ },
+ "geom/seq/0.05": {
+  "unrescued": 0.058,
+  "escalation_rate": 0.408,
+  "accuracy": 0.722,
+  "gap_recovered": 1.285714285714287,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 52.23529411764706,
+  "tau": 0.615415451119383,
+  "mean_risk": 0.04732,
+  "frac_above_alpha": 0.25
+ },
+ "geom/end_only/0.05": {
+  "unrescued": 0.064,
+  "escalation_rate": 0.382,
+  "accuracy": 0.736,
+  "gap_recovered": 1.785714285714289,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.41544261995085047
+ },
+ "geom/seq/0.1": {
+  "unrescued": 0.112,
+  "escalation_rate": 0.252,
+  "accuracy": 0.722,
+  "gap_recovered": 1.285714285714287,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 59.682539682539684,
+  "tau": 0.790382097460799,
+  "mean_risk": 0.09626,
+  "frac_above_alpha": 0.36
+ },
+ "geom/end_only/0.1": {
+  "unrescued": 0.11,
+  "escalation_rate": 0.242,
+  "accuracy": 0.722,
+  "gap_recovered": 1.285714285714287,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.6558834148649045
+ },
+ "logit/seq/0.01": {
+  "unrescued": 0.014,
+  "escalation_rate": 0.916,
+  "accuracy": 0.714,
+  "gap_recovered": 1.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 39.19650655021834,
+  "tau": 0.45944746477996773,
+  "mean_risk": 0.008860000000000002,
+  "frac_above_alpha": 0.24
+ },
+ "logit/end_only/0.01": {
+  "unrescued": 0.016,
+  "escalation_rate": 0.84,
+  "accuracy": 0.714,
+  "gap_recovered": 1.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.11687738910976644
+ },
+ "logit/seq/0.05": {
+  "unrescued": 0.058,
+  "escalation_rate": 0.498,
+  "accuracy": 0.714,
+  "gap_recovered": 1.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 78.65060240963855,
+  "tau": 0.5739650331444018,
+  "mean_risk": 0.04688,
+  "frac_above_alpha": 0.35
+ },
+ "logit/end_only/0.05": {
+  "unrescued": 0.052,
+  "escalation_rate": 0.464,
+  "accuracy": 0.722,
+  "gap_recovered": 1.285714285714287,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.4094000584225252
+ },
+ "logit/seq/0.1": {
+  "unrescued": 0.106,
+  "escalation_rate": 0.282,
+  "accuracy": 0.72,
+  "gap_recovered": 1.214285714285715,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 52.198581560283685,
+  "tau": 0.7149705322481233,
+  "mean_risk": 0.09686,
+  "frac_above_alpha": 0.33
+ },
+ "logit/end_only/0.1": {
+  "unrescued": 0.108,
+  "escalation_rate": 0.268,
+  "accuracy": 0.714,
+  "gap_recovered": 1.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.6856925817646584
+ },
+ "always_small": {
+  "unrescued": 0.314,
+  "escalation_rate": 0.0,
+  "accuracy": 0.686,
+  "gap_recovered": 0.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0
+ },
+ "always_large": {
+  "unrescued": 0.0,
+  "escalation_rate": 1.0,
+  "accuracy": 0.714,
+  "gap_recovered": 1.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 32.0
+ }
+}

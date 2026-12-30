@@ -16,12 +16,13 @@ RHOS = (0.90, 0.95, 0.99)
 
 def effective_dim(states, rhos=RHOS):
     """Smallest number of principal directions that explain rho of the variance of the prefix."""
-    x = states.float().cpu()   # MPS SVD falls back to CPU anyway
+    # squared singular values = eigenvalues of the T x T Gram matrix, which is much cheaper than an
+    # SVD of the T x d states and runs on the GPU (an SVD on Kaggle's CPUs took most of the time)
+    x = states.float() if states.is_cuda else states.float().cpu()
     x = x - x.mean(0, keepdim=True)
     if x.shape[0] < 2:
         return [1.0 for _ in rhos]
-    s = torch.linalg.svdvals(x)
-    var = s.pow(2)
+    var = torch.linalg.eigvalsh(x @ x.T).clamp_min(0).flip(0)
     frac = torch.cumsum(var, 0) / var.sum().clamp_min(1e-12)
     return [float((frac < r).sum().item() + 1) for r in rhos]
 

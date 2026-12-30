@@ -22,12 +22,14 @@ fi
 echo "waiting for the dataset to be ready"; sleep 60
 cp kaggle/run_job.py $B/kernel/
 SRC="\"$USER/trajescalate-code\""
-[ -n "$PREV" ] && SRC="$SRC, \"$PREV\""    # PREV=<user>/<kernel> attaches an earlier job's output for resuming
+[ -n "$RUNS" ] && SRC="$SRC, \"$RUNS\""   # RUNS=<user>/<dataset> attaches saved runs uploaded as a dataset
+KSRC=""
+[ -n "$PREV" ] && KSRC="\"$PREV\""    # PREV=<user>/<kernel> attaches an earlier job's output for resuming
 cat > $B/kernel/kernel-metadata.json <<J
 {"id": "$USER/trajescalate-$JOB", "title": "trajescalate-$JOB", "code_file": "run_job.py",
  "language": "python", "kernel_type": "script", "is_private": true,
  "enable_gpu": true, "enable_internet": true,
- "dataset_sources": [$SRC], "kernel_sources": [], "competition_sources": []}
+ "dataset_sources": [$SRC], "kernel_sources": [$KSRC], "competition_sources": []}
 J
 # the script gets the job name from this line, since Kaggle runs it without arguments
 printf 'import sys; sys.argv[1:] = ["%s"]\n' "$JOB" | cat - $B/kernel/run_job.py > $B/kernel/tmp && mv $B/kernel/tmp $B/kernel/run_job.py

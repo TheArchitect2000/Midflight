@@ -1,0 +1,47 @@
+{
+ "baselines": {
+  "always_small_accuracy": 0.686,
+  "always_large_accuracy": 0.714,
+  "small_wrong_large_right": 0.074,
+  "small_truncated": 0.106,
+  "always_small_compute_vs_always_large": 0.2498649179473017
+ },
+ "by_alpha": {
+  "0.01": {
+   "escalation_rate": 0.842,
+   "escalated_before_end": 0.816,
+   "accuracy": 0.716,
+   "unrescued_errors": 0.012,
+   "small_tokens_before_escalation": 50.204275534441805,
+   "compute_vs_always_large": 0.9486310376260731
+  },
+  "0.05": {
+   "escalation_rate": 0.416,
+   "escalated_before_end": 0.38,
+   "accuracy": 0.724,
+   "unrescued_errors": 0.062,
+   "small_tokens_before_escalation": 121.08173076923077,
+   "compute_vs_always_large": 0.6873464161072516
+  },
+  "0.1": {
+   "escalation_rate": 0.262,
+   "escalated_before_end": 0.214,
+   "accuracy": 0.72,
+   "unrescued_errors": 0.11,
+   "small_tokens_before_escalation": 241.08396946564886,
+   "compute_vs_always_large": 0.5623346006595343
+  }
+ },
+ "thresholds": {
+  "0.01": 0.21267383590576283,
+  "0.05": 0.6217618302368989,
+  "0.1": 0.7938638430140776
+ },
+ "dev_auroc": {
+  "32": 0.7991,
+  "64": 0.8005,
+  "128": 0.8056,
+  "256": 0.8096,
+  "end": 0.8946
+ }
+}

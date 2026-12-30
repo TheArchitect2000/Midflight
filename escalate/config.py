@@ -4,9 +4,9 @@ from dataclasses import dataclass, field
 @dataclass
 class RunConfig:
     small_model: str = "Qwen/Qwen2.5-7B-Instruct"
-    large_model: str = "Qwen/Qwen2.5-72B-Instruct"
+    large_model: str = "Qwen/Qwen2.5-32B-Instruct-AWQ"   # served with vLLM on Kaggle T4 x2
 
-    # Read the residual stream after this fraction of the blocks (Masoomi et al., 2026 use 75% depth).
+    # Read the residual stream after this fraction of the blocks (paper 3 uses 75% depth).
     layer_frac: float = 0.75
     pca_dims: int = 15
 

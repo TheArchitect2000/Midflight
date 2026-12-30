@@ -10,15 +10,55 @@ Usage: python run_job.py <job>  (job names are in JOBS below)
 import os, shutil, subprocess, sys, time
 
 T0 = time.time()
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 BUDGET = float(os.environ.get("BUDGET_HOURS", "8.25")) * 3600   # Kaggle GPU sessions stop at 9 h
 SMOKE = os.environ.get("SMOKE") == "1"
+
+MATH = ["math/dev", "math/train:2000", "math/cal", "math/test"]
+MMLU = ["mmlu_pro/dev", "mmlu_pro/train:2000", "mmlu_pro/cal", "mmlu_pro/test"]
 
 JOBS = {
     # PCA on hidden states from 400 training questions, then the dev split, then the test split
     "job1": [("sample", "math/train", 400), ("trace", "math/dev", None), ("trace", "math/test", None)],
     "job2": [("trace", "math/cal", None)],
     "job3": [("trace", "math/train", None)],
+    # large-model answers: Qwen2.5-32B-Instruct-AWQ served by vLLM on both T4s
+    "large1": [("large", "math/cal", None), ("large", "math/test", None)],
+    "large2": [("large", "mmlu_pro/cal", None), ("large", "mmlu_pro/test", None)],
+    # two-pass trace (fasttrace.py): vLLM writes the answers, then one forward pass reads the features.
+    # The split lists are fixed here so a resumed job builds the same batches.
+    "fastmath": [("gen", MATH, None), ("feat", MATH, None)],
+    "fastmmlu": [("gen", MMLU, None), ("feat", MMLU, None)],
+    # a job stopped part way is resumed under a new name with its saved runs attached (RUNS=)
+    "fastmath_resume": [("gen", MATH, None), ("feat", MATH, None)],
 }
+
+LARGE_MODEL = os.environ.get("LARGE_MODEL", "Qwen/Qwen2.5-32B-Instruct-AWQ")
+
+
+def start_vllm():
+    """Start an OpenAI-compatible vLLM server on localhost and wait until it answers."""
+    import urllib.request
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm"], check=True)
+    log = open("/kaggle/working/vllm.log" if os.path.isdir("/kaggle/working") else "vllm.log", "w")
+    proc = subprocess.Popen([sys.executable, "-m", "vllm.entrypoints.openai.api_server",
+                             "--model", LARGE_MODEL, "--tensor-parallel-size", "2", "--dtype", "half",
+                             "--max-model-len", "2816", "--gpu-memory-utilization", "0.95", "--port", "8000",
+                             "--enforce-eager"],   # CUDA-graph capture crashed on T4s and took KV-cache memory
+                            stdout=log, stderr=subprocess.STDOUT)
+    for _ in range(180):                      # model download and load take several minutes
+        if proc.poll() is not None:
+            sys.exit("vLLM server exited; see vllm.log")
+        try:
+            urllib.request.urlopen("http://localhost:8000/v1/models", timeout=5)
+            break
+        except Exception:
+            time.sleep(10)
+    else:
+        sys.exit("vLLM server did not start in 30 minutes")
+    os.environ.update(LARGE_API_BASE="http://localhost:8000/v1", LARGE_API_KEY="local", LARGE_MODEL=LARGE_MODEL)
+    print(f"[{(time.time() - T0) / 3600:.2f} h] vLLM serving {LARGE_MODEL}", flush=True)
+    return proc
 
 
 def find_code():
@@ -46,7 +86,15 @@ def main():
             print("resumed from", dirpath, flush=True)
             break
 
-    if os.path.isdir("/kaggle/working"):
+    if any(m == "feat" for m, _, _ in JOBS[job]) and not os.path.exists(os.path.join(out, "pca.npz")):
+        sys.exit("pca.npz not found: attach the earlier runs (PREV= or RUNS=) before a feat step")
+
+    large = any(mode == "large" for mode, _, _ in JOBS[job])
+    if large:
+        server = start_vllm()
+    elif any(mode == "gen" for mode, _, _ in JOBS[job]):
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm", "datasets>=3.0"], check=True)
+    elif os.path.isdir("/kaggle/working"):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.56", "datasets>=3.0"], check=True)
 
     for mode, split, n in JOBS[job]:
@@ -57,19 +105,31 @@ def main():
         if mode == "sample" and os.path.exists(os.path.join(out, "pca.npz")):
             print("pca.npz already there, skipping the sample step", flush=True)
             continue
-        cmd = [sys.executable, "-m", "escalate.trace", mode, f"splits/{split}.jsonl", "--out-dir", out]
-        if n:
-            cmd += ["--n", str(n)]
-        if SMOKE:
-            cmd += ["--smoke", "--n", "8"] if not n else ["--smoke", "--max-states", "2000"]
+        if mode in ("gen", "feat"):
+            specs = []
+            for sp in split:
+                path, _, k = sp.partition(":")
+                specs.append(f"splits/{path}.jsonl" + (f":{k}" if k else ""))
+            cmd = [sys.executable, "-m", "escalate.fasttrace", mode, *specs, "--out-dir", out]
+        elif mode == "large":
+            dest = os.path.join(out, split.replace("/", "_") + ".large.jsonl")
+            cmd = [sys.executable, "-m", "escalate.large", f"splits/{split}.jsonl", dest, "--workers", "48"]
         else:
-            cmd += ["--batch-size", os.environ.get("BATCH", "8")]
+            cmd = [sys.executable, "-m", "escalate.trace", mode, f"splits/{split}.jsonl", "--out-dir", out]
+            if n:
+                cmd += ["--n", str(n)]
+            if SMOKE:
+                cmd += ["--smoke", "--n", "8"] if not n else ["--smoke", "--max-states", "2000"]
+            else:
+                cmd += ["--batch-size", os.environ.get("BATCH", "8")]
         print(f"[{(time.time() - T0) / 3600:.2f} h] {' '.join(cmd[2:])}", flush=True)
         try:
             subprocess.run(cmd, cwd=code, check=True, timeout=left - 300)
         except subprocess.TimeoutExpired:
             print("stopped at the time budget; finished batches are saved", flush=True)
             break
+    if large:
+        server.terminate()
     print(f"done in {(time.time() - T0) / 3600:.2f} h", flush=True)
 
 

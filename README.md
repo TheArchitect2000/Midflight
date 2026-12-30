@@ -39,12 +39,39 @@ two T4 GPUs. See `RUN_ON_KAGGLE_COLAB.md`.
 
 ## Results so far
 
-`runs/smoke/` holds the laptop smoke run (Qwen2.5-0.5B, 80/40/80/60 questions). It shows that every
-step runs end to end; the numbers are not results.
+MATH, with Qwen2.5-7B-Instruct as the small model and Qwen2.5-32B-Instruct-AWQ as the large model
+(500 test questions, alpha 0.05):
+
+| Features | Escalated | Small tokens before escalating | Accuracy | Unrescued errors | Compute vs always-large |
+|---|---|---|---|---|---|
+| Geometry | 40.8% | 115 | 72.2% | 5.8% | 0.68 |
+| Logit statistics | 49.8% | 407 | 71.4% | 5.8% | 0.79 |
+
+Always small: 68.6%. Always large: 71.4%. Details, other alphas and caveats are in
+`results/math/RESULTS.md`. MMLU-Pro is running.
+
+`runs/smoke/` holds the laptop smoke run (Qwen2.5-0.5B). It only shows that every step runs.
+
+## How the MATH run was made
+
+The first version traced with `generate()` and a hook, about 55 s per question on two T4s.
+`escalate/fasttrace.py` splits it in two passes: vLLM writes the greedy answers, then one forward
+pass over prompt plus answer reads the block states and the full logits. On the smoke model the
+states match `trace.py` and the logit statistics match to 1e-4 once the default repetition penalty
+of `generate()` is turned off (`trace.py` computed them on the penalised scores). The whole MATH
+set (6,000 questions) then took about 2.4 GPU-hours on Kaggle.
+
+```
+python -m escalate.fasttrace gen  splits/math/dev.jsonl splits/math/train.jsonl:2000 splits/math/cal.jsonl splits/math/test.jsonl --out-dir runs/math
+python -m escalate.fasttrace feat splits/math/dev.jsonl splits/math/train.jsonl:2000 splits/math/cal.jsonl splits/math/test.jsonl --out-dir runs/math
+python -m escalate.probe runs/math math --group geom
+python -m escalate.evaluate runs/math math
+python -m escalate.export runs/math math --group geom --out product/math_geom
+```
 
 ## Not done yet
 
 - Baselines: semantic entropy, self-consistency, P(True), prompt-only router, FrugalGPT, AutoMix,
   Hybrid LLM, CALM-style exit, LLM-Check probe, Chain-of-Embedding.
 - MMLU-Pro run, AIME stress test, ablations, figures.
-- Fill in token prices in `escalate/config.py`.
+- A prompt-only probe as a baseline for the early checkpoints.
