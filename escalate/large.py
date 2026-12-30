@@ -26,7 +26,7 @@ def ask(prompt, max_tokens):
                  "Content-Type": "application/json"})
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=300) as r:
+            with urllib.request.urlopen(req, timeout=1800) as r:
                 out = json.load(r)
             return out["choices"][0]["message"]["content"], out.get("usage", {})
         except Exception as e:  # rate limits and timeouts: back off and retry

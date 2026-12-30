@@ -72,16 +72,33 @@ class LogitStats(LogitsProcessor):
                 torch.stack(self.logp, 1).numpy())
 
 
+def split_map(name, devices):
+    """device_map that gives each device an equal run of decoder blocks."""
+    from transformers import AutoConfig
+    n = AutoConfig.from_pretrained(name).num_hidden_layers
+    per = -(-n // len(devices))
+    m = {f"model.layers.{i}": devices[i // per] for i in range(n)}
+    m.update({"model.embed_tokens": devices[0], "model.norm": devices[-1],
+              "model.rotary_emb": devices[-1], "lm_head": devices[-1]})
+    return m
+
+
 def load_model(name, device):
     tok = AutoTokenizer.from_pretrained(name, padding_side="left")
     if device == "cuda":
         # T4 and P100 (Kaggle, free Colab) have no bfloat16
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        # (is_bf16_supported() says yes on a T4, but there bf16 is emulated and several times slower)
+        dtype = torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float16
     else:
         dtype = torch.float16 if device == "mps" else torch.float32
     if device == "cuda" and torch.cuda.device_count() > 1:
-        # e.g. Kaggle's 2 x T4: a 7B model in fp16 does not fit on one 16 GB card
-        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, device_map="auto").eval()
+        # e.g. Kaggle's 2 x T4: a 7B model in fp16 does not fit on one 16 GB card.
+        # "auto" filled GPU 0 to the top and the forward pass then ran out of memory, so the
+        # blocks are split in half by hand, which leaves room for activations on both cards.
+        import transformers.modeling_utils as mu
+        mu.caching_allocator_warmup = lambda *a, **k: None   # its up-front block also ran out of memory
+        model = AutoModelForCausalLM.from_pretrained(
+            name, dtype=dtype, device_map=split_map(name, list(range(torch.cuda.device_count())))).eval()
     else:
         model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device).eval()
     return tok, model
