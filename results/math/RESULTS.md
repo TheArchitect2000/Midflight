@@ -54,8 +54,8 @@ and subject alone reaches 0.71, so the early geometry signal is more than questi
 
 ## Files
 
-- `math_geom/probe.joblib`: PCA basis, block index, feature columns, one logistic-regression probe
-  per checkpoint, and thresholds for alpha 0.01, 0.05 and 0.10. Load with `joblib.load`.
+- `math_geom/probe.joblib`: PCA basis, block index, feature columns, one logistic-regression probe with an
+  elastic-net penalty (tuned on dev) per checkpoint, and thresholds for alpha 0.01, 0.05 and 0.10. Load with `joblib.load`.
 - `math_logit/`, `math_both/`: the same for the other feature sets.
 - `trajescalate/runtime.py`: hooks the block, records states, scores at each checkpoint.
 - `trajescalate/features.py`, `trajescalate/crc.py`: the feature and calibration code used in
