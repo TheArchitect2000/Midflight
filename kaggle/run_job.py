@@ -31,6 +31,8 @@ JOBS = {
     "fastmmlu": [("gen", MMLU, None), ("feat", MMLU, None)],
     # a job stopped part way is resumed under a new name with its saved runs attached (RUNS=)
     "fastmath_resume": [("gen", MATH, None), ("feat", MATH, None)],
+    # the product probe inside a token-by-token generation loop, against the offline numbers
+    "livecheck": [("live", "live", 50)],
 }
 
 LARGE_MODEL = os.environ.get("LARGE_MODEL", "Qwen/Qwen2.5-32B-Instruct-AWQ")
@@ -92,8 +94,12 @@ def main():
     large = any(mode == "large" for mode, _, _ in JOBS[job])
     if large:
         server = start_vllm()
-    elif any(mode == "gen" for mode, _, _ in JOBS[job]):
+    elif any(mode in ("gen", "live") for mode, _, _ in JOBS[job]):
+        # the transformers that vllm pins loads the 7B model on two T4s; the newest one failed with a CUDA driver error
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm", "datasets>=3.0"], check=True)
+        if any(mode == "live" for mode, _, _ in JOBS[job]):
+            # the probes were pickled with scikit-learn 1.10; 1.6 cannot load its LogisticRegression
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "scikit-learn==1.10.0"], check=True)
     elif os.path.isdir("/kaggle/working"):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.56", "datasets>=3.0"], check=True)
 
@@ -111,6 +117,9 @@ def main():
                 path, _, k = sp.partition(":")
                 specs.append(f"splits/{path}.jsonl" + (f":{k}" if k else ""))
             cmd = [sys.executable, "-m", "escalate.fasttrace", mode, *specs, "--out-dir", out]
+        elif mode == "live":
+            cmd = [sys.executable, "-m", "escalate.livecheck", "live", "--n", str(n),
+                   "--out", os.path.join(out, "livecheck.json")]
         elif mode == "large":
             dest = os.path.join(out, split.replace("/", "_") + ".large.jsonl")
             cmd = [sys.executable, "-m", "escalate.large", f"splits/{split}.jsonl", dest, "--workers", "48"]

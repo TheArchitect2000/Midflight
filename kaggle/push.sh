@@ -9,7 +9,7 @@ JOB=${1:-job1}
 USER=${KAGGLE_USER:-$($K config view 2>/dev/null | awk -F': ' '/username/{print $2}' | tr -d ' ')}
 [ -n "$USER" ] || { echo "Not logged in to Kaggle. Run: $K auth login"; exit 1; }
 B=kaggle/build; rm -rf $B; mkdir -p $B/data/code $B/kernel
-cp -r escalate splits requirements.txt $B/data/code/
+cp -r escalate splits live requirements.txt $B/data/code/
 find $B/data -name __pycache__ -prune -exec rm -rf {} +
 cat > $B/data/dataset-metadata.json <<J
 {"title": "trajescalate-code", "id": "$USER/trajescalate-code", "licenses": [{"name": "other"}]}
