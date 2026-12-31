@@ -9,17 +9,19 @@ JOB=${1:-job1}
 USER=${KAGGLE_USER:-$($K config view 2>/dev/null | awk -F': ' '/username/{print $2}' | tr -d ' ')}
 [ -n "$USER" ] || { echo "Not logged in to Kaggle. Run: $K auth login"; exit 1; }
 B=kaggle/build; rm -rf $B; mkdir -p $B/data/code $B/kernel
-cp -r escalate splits live requirements.txt $B/data/code/
+cp -r escalate splits live pcas requirements.txt $B/data/code/
 find $B/data -name __pycache__ -prune -exec rm -rf {} +
 cat > $B/data/dataset-metadata.json <<J
 {"title": "trajescalate-code", "id": "$USER/trajescalate-code", "licenses": [{"name": "other"}]}
 J
-if $K datasets status "$USER/trajescalate-code" >/dev/null 2>&1; then
+if [ -n "$SKIP_DATA" ]; then
+  echo "SKIP_DATA set: using the code dataset already uploaded"
+elif $K datasets status "$USER/trajescalate-code" >/dev/null 2>&1; then
   $K datasets version -p $B/data -m "update" -r zip -q
 else
   $K datasets create -p $B/data -r zip -q   # private by default
 fi
-echo "waiting for the dataset to be ready"; sleep 60
+[ -n "$SKIP_DATA" ] || { echo "waiting for the dataset to be ready"; sleep 60; }
 cp kaggle/run_job.py $B/kernel/
 SRC="\"$USER/trajescalate-code\""
 [ -n "$RUNS" ] && SRC="$SRC, \"$RUNS\""   # RUNS=<user>/<dataset> attaches saved runs uploaded as a dataset

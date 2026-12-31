@@ -53,6 +53,13 @@ def load_mmlu_pro():
              "options": r["options"], "gold": r["answer"], "category": r["category"]} for r in ds]
 
 
+def load_gsm8k(split_name):
+    ds = load_dataset("openai/gsm8k", "main", split=split_name)
+    # the reference solution ends with "#### <number>"
+    return [{"id": f"gsm8k-{split_name}-{i}", "dataset": "gsm8k", "question": r["question"],
+             "gold": r["answer"].split("####")[-1].strip().replace(",", "")} for i, r in enumerate(ds)]
+
+
 def split(rows, sizes, seed=0):
     """Shuffle once and cut into consecutive parts. sizes may contain one None (= the rest)."""
     rows = list(rows)
@@ -69,7 +76,7 @@ def split(rows, sizes, seed=0):
 
 
 def make_prompt(ex):
-    if ex["dataset"] == "math":
+    if ex["dataset"] in ("math", "gsm8k"):
         return MATH_PROMPT.format(question=ex["question"])
     opts = "\n".join(f"({LETTERS[i]}) {o}" for i, o in enumerate(ex["options"]))
     return MCQ_PROMPT.format(question=ex["question"], options=opts)
@@ -122,6 +129,23 @@ def grade_math(output, gold):
     return _norm_math(pred) == _norm_math(gold)
 
 
+_NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def grade_gsm8k(output, gold):
+    """GSM8K answers are numbers: compare the last number inside the last \\boxed{} with the gold one."""
+    pred = last_boxed(output)
+    if pred is None:
+        return False
+    nums = _NUM_RE.findall(pred.replace(",", ""))
+    if not nums:
+        return False
+    try:
+        return abs(float(nums[-1]) - float(gold)) < 1e-6
+    except ValueError:
+        return False
+
+
 _MCQ_RE = re.compile(r"answer is \(?([A-J])\)?", re.IGNORECASE)
 
 
@@ -133,4 +157,6 @@ def grade_mcq(output, gold):
 def grade(ex, output):
     if ex["dataset"] == "math":
         return grade_math(output, ex["gold"])
+    if ex["dataset"] == "gsm8k":
+        return grade_gsm8k(output, ex["gold"])
     return grade_mcq(output, ex["gold"])

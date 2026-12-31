@@ -16,6 +16,8 @@ SMOKE = os.environ.get("SMOKE") == "1"
 
 MATH = ["math/dev", "math/train:2000", "math/cal", "math/test"]
 MMLU = ["mmlu_pro/dev", "mmlu_pro/train:2000", "mmlu_pro/cal", "mmlu_pro/test"]
+GSM = ["gsm8k/dev", "gsm8k/train:2000", "gsm8k/cal", "gsm8k/test"]
+Q05, Q15 = "Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct"
 
 JOBS = {
     # PCA on hidden states from 400 training questions, then the dev split, then the test split
@@ -38,7 +40,27 @@ JOBS = {
     "prompts": [("prompt", MATH, None), ("prompt", MMLU, None)],
     "verbalmath": [("verbal", ["math/dev", "math/cal", "math/test"], None)],
     "verbalmmlu": [("verbal", ["mmlu_pro/dev", "mmlu_pro/cal", "mmlu_pro/test"], None)],
+    # GSM8K. A fourth item names a smaller small model; its files go to runs/<short name>/.
+    # The 7B reuses the PCA basis fit on MATH (as MMLU-Pro did); the smaller models fit their own on
+    # 400 GSM8K training answers, since their hidden size differs.
+    "gsm7b": [("gen", GSM, None), ("feat", GSM, None)],
+    "gsmsmall": [("gen", GSM, None, Q05), ("pca", ["gsm8k/train:400"], None, Q05), ("feat", GSM, None, Q05),
+                 ("gen", GSM, None, Q15), ("pca", ["gsm8k/train:400"], None, Q15), ("feat", GSM, None, Q15)],
+    "large3": [("large", "gsm8k/cal", None), ("large", "gsm8k/test", None)],
+    # MATH and MMLU-Pro with the smaller small models; the 7B's graded answers are the large answers.
+    # Each model reuses the PCA basis it fit on GSM8K (gsmsmall), as the 7B reuses its MATH basis.
+    "q05mm": [("gen", MATH + MMLU, None, Q05), ("feat", MATH + MMLU, None, Q05)],
+    "q15mm": [("gen", MATH + MMLU, None, Q15), ("feat", MATH + MMLU, None, Q15)],
 }
+
+# PCA basis shipped with the code: job -> (file, model whose folder gets it, or None for runs/)
+PCA_FROM = {"gsm7b": ("pcas/qwen2.5-7b_math.npz", None),
+            "q05mm": ("pcas/qwen2.5-0.5b_gsm8k.npz", Q05),
+            "q15mm": ("pcas/qwen2.5-1.5b_gsm8k.npz", Q15)}
+
+
+def short(model):
+    return model.split("/")[-1].replace("-Instruct", "").lower()   # e.g. qwen2.5-0.5b
 
 LARGE_MODEL = os.environ.get("LARGE_MODEL", "Qwen/Qwen2.5-32B-Instruct-AWQ")
 
@@ -93,25 +115,39 @@ def main():
             print("resumed from", dirpath, flush=True)
             break
 
-    if any(m == "feat" for m, _, _ in JOBS[job]) and not os.path.exists(os.path.join(out, "pca.npz")):
+    steps = JOBS[job]
+    if job in PCA_FROM:
+        src, m = PCA_FROM[job]
+        dest = os.path.join(out, short(m)) if m else out
+        os.makedirs(dest, exist_ok=True)
+        if not os.path.exists(os.path.join(dest, "pca.npz")):
+            shutil.copy(os.path.join(code, src), os.path.join(dest, "pca.npz"))
+    feat_needs_pca = any(st[0] == "feat" and len(st) == 3 for st in steps)
+    if feat_needs_pca and not os.path.exists(os.path.join(out, "pca.npz")):
         sys.exit("pca.npz not found: attach the earlier runs (PREV= or RUNS=) before a feat step")
-    for sp in (sp for m, split, _ in JOBS[job] if m == "verbal" for sp in split):
+    for sp in (sp for st in steps if st[0] == "verbal" for sp in st[1]):
         if not os.path.exists(os.path.join(out, sp.replace("/", "_") + ".small.jsonl")):
             sys.exit(f"answers for {sp} not found: attach the earlier runs (PREV= or RUNS=) before a verbal step")
 
-    large = any(mode == "large" for mode, _, _ in JOBS[job])
+    large = any(st[0] == "large" for st in steps)
     if large:
         server = start_vllm()
-    elif any(mode in ("gen", "live", "prompt", "verbal") for mode, _, _ in JOBS[job]):
+    elif any(st[0] in ("gen", "live", "prompt", "verbal") for st in steps):
         # the transformers that vllm pins loads the 7B model on two T4s; the newest one failed with a CUDA driver error
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm", "datasets>=3.0"], check=True)
-        if any(mode == "live" for mode, _, _ in JOBS[job]):
+        if any(st[0] == "live" for st in steps):
             # the probes were pickled with scikit-learn 1.10; 1.6 cannot load its LogisticRegression
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "scikit-learn==1.10.0"], check=True)
     elif os.path.isdir("/kaggle/working"):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers>=4.56", "datasets>=3.0"], check=True)
 
-    for mode, split, n in JOBS[job]:
+    for mode, split, n, *model in steps:
+        env = dict(os.environ)
+        step_out = out
+        if model:
+            env["SMALL_MODEL"] = model[0]
+            step_out = os.path.join(out, short(model[0]))
+            os.makedirs(step_out, exist_ok=True)
         left = BUDGET - (time.time() - T0)
         if left < 600:
             print("time budget used up; stopping before", mode, split, flush=True)
@@ -119,13 +155,13 @@ def main():
         if mode == "sample" and os.path.exists(os.path.join(out, "pca.npz")):
             print("pca.npz already there, skipping the sample step", flush=True)
             continue
-        if mode in ("gen", "feat", "prompt", "verbal"):
+        if mode in ("gen", "feat", "pca", "prompt", "verbal"):
             specs = []
             for sp in split:
                 path, _, k = sp.partition(":")
                 specs.append(f"splits/{path}.jsonl" + (f":{k}" if k else ""))
             step = {"prompt": ["escalate.prompt_states"], "verbal": ["escalate.verbal"]}.get(mode, ["escalate.fasttrace", mode])
-            cmd = [sys.executable, "-m", *step, *specs, "--out-dir", out]
+            cmd = [sys.executable, "-m", *step, *specs, "--out-dir", step_out]
         elif mode == "live":
             cmd = [sys.executable, "-m", "escalate.livecheck", "live", "--n", str(n),
                    "--out", os.path.join(out, "livecheck.json")]
@@ -142,7 +178,7 @@ def main():
                 cmd += ["--batch-size", os.environ.get("BATCH", "8")]
         print(f"[{(time.time() - T0) / 3600:.2f} h] {' '.join(cmd[2:])}", flush=True)
         try:
-            subprocess.run(cmd, cwd=code, check=True, timeout=left - 300)
+            subprocess.run(cmd, cwd=code, check=True, timeout=left - 300, env=env)
         except subprocess.TimeoutExpired:
             print("stopped at the time budget; finished batches are saved", flush=True)
             break

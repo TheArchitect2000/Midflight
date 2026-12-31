@@ -86,7 +86,7 @@ def forward_batch(model, hook, lm_head, rows, pad_id, device):
     for b, s in enumerate(seqs):
         ids[b, L - len(s):] = torch.tensor(s)
         mask[b, L - len(s):] = 1
-    first = next(model.parameters()).device
+    first = model.model.embed_tokens.weight.device
     out = model.model(input_ids=ids.to(first), attention_mask=mask.to(first))
     last = out.last_hidden_state
     res = []
@@ -215,12 +215,38 @@ def featurize(cfg, examples, gen_path, pca_path, out_prefix, batch_tokens=8000, 
         del res, states
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+        elif torch.backends.mps.is_available():
+            torch.mps.empty_cache()
         if k % 10 == 0 or k == len(todo):
             rate = (time.time() - t0) / k
             print(f"batch {k}/{len(todo)}  {rate:.1f}s/batch  ~{rate * (len(todo) - k) / 60:.0f} min left", flush=True)
 
     # merge in the split's own order
     merge_parts_by_id(parts, len(batches), ckpts, names, out_prefix, [e["id"] for e in examples])
+
+
+def fit_pca_from_gen(cfg, examples, gen_path, out_path, max_states=100_000, keep_p=0.25, rows_per_batch=8):
+    """PCA basis from the states of generated answers, as trace.py's sample step does it.
+    Used for the smaller models, whose hidden size differs from the 7B's."""
+    from sklearn.decomposition import PCA
+    tok, model, full = load_hooked(cfg)
+    gens = {r["id"]: r for r in read_jsonl(gen_path)}
+    rows = [gens[e["id"]] for e in examples if e["id"] in gens]
+    dev = next(model.parameters()).device
+    rng = np.random.default_rng(cfg.seed)
+    pool = []
+    for i in range(0, len(rows), rows_per_batch):
+        for st, *_ in forward_split(model, full, rows[i:i + rows_per_batch], tok.pad_token_id, dev):
+            s = st.float().cpu().numpy()
+            pool.append(s[rng.random(len(s)) < keep_p])
+        if sum(len(p) for p in pool) >= max_states:
+            break
+    x = np.concatenate(pool)[:max_states]
+    pca = PCA(n_components=cfg.pca_dims, svd_solver="randomized", random_state=cfg.seed).fit(x)
+    np.savez(out_path, mean=pca.mean_, components=pca.components_,
+             explained=pca.explained_variance_ratio_, n_states=len(x))
+    print(f"PCA on {len(x)} states from {len(rows)} answers, explained "
+          f"{pca.explained_variance_ratio_.sum():.3f} -> {out_path}", flush=True)
 
 
 def merge_parts_by_id(parts, n_batches, ckpts, names, out_prefix, expected_ids):
@@ -245,7 +271,7 @@ def merge_parts_by_id(parts, n_batches, ckpts, names, out_prefix, expected_ids):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["gen", "feat"])
+    ap.add_argument("mode", choices=["gen", "feat", "pca"])
     ap.add_argument("splits", nargs="+", help="split files; add :N to keep the first N questions")
     ap.add_argument("--out-dir", default="runs")
     ap.add_argument("--pca", default=None)
@@ -265,6 +291,13 @@ def main():
         # one vLLM engine for all splits; loading it takes several minutes
         generate(cfg, [e for ex, _ in jobs for e in ex], None, outs={e["id"]: p + ".gen.jsonl"
                  for ex, p in jobs for e in ex})
+    elif args.mode == "pca":
+        examples, prefix = jobs[0]
+        out = args.pca or os.path.join(args.out_dir, "pca.npz")
+        if os.path.exists(out):
+            print(out, "already there, skipping", flush=True)
+        else:
+            fit_pca_from_gen(cfg, examples, prefix + ".gen.jsonl", out)
     else:
         loaded = None
         for examples, prefix in jobs:

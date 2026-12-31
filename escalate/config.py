@@ -1,9 +1,11 @@
+import os
 from dataclasses import dataclass, field
 
 
 @dataclass
 class RunConfig:
-    small_model: str = "Qwen/Qwen2.5-7B-Instruct"
+    # SMALL_MODEL lets one Kaggle job run the smaller Qwen2.5 models (0.5B, 1.5B) too
+    small_model: str = os.environ.get("SMALL_MODEL", "Qwen/Qwen2.5-7B-Instruct")
     large_model: str = "Qwen/Qwen2.5-32B-Instruct-AWQ"   # served with vLLM on Kaggle T4 x2
 
     # Read the residual stream after this fraction of the blocks (paper 3 uses 75% depth).

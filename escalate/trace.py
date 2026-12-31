@@ -91,7 +91,11 @@ def load_model(name, device):
         dtype = torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float16
     else:
         dtype = torch.float16 if device == "mps" else torch.float32
-    if device == "cuda" and torch.cuda.device_count() > 1:
+    from transformers import AutoConfig
+    # 0.5B and 1.5B tie lm_head to the embeddings, so a split map puts the embedding on the last card;
+    # they fit on one 16 GB card anyway
+    tied = getattr(AutoConfig.from_pretrained(name), "tie_word_embeddings", False)
+    if device == "cuda" and torch.cuda.device_count() > 1 and not tied:
         # e.g. Kaggle's 2 x T4: a 7B model in fp16 does not fit on one 16 GB card.
         # "auto" filled GPU 0 to the top and the forward pass then ran out of memory, so the
         # blocks are split in half by hand, which leaves room for activations on both cards.
@@ -100,7 +104,7 @@ def load_model(name, device):
         model = AutoModelForCausalLM.from_pretrained(
             name, dtype=dtype, device_map=split_map(name, list(range(torch.cuda.device_count())))).eval()
     else:
-        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device).eval()
+        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device).eval()   # cuda = card 0
     return tok, model
 
 

@@ -1,4 +1,4 @@
-# TrajEscalate: early escalation from reasoning trajectories
+# Midflight: early escalation from reasoning trajectories
 
 A small model reasons. After 32, 64, 128 and 256 generated tokens (and at the end) a probe reads the
 hidden-state trajectory and the token log-probs and predicts whether the final answer will be wrong.
@@ -36,6 +36,9 @@ plumbing only; the numbers mean nothing.
 - `escalate/ablate.py` checkpoint subsets, number of PCA components, transfer between the datasets.
 - `escalate/prompt_states.py`, `escalate/verbal.py` the two GPU passes that the prompt and P(True) baselines need.
 - `escalate/weights.py` probe weights.
+- `escalate/fasttrace.py` the same features from vLLM answers in a separate forward pass (gen, pca, feat).
+- `escalate/localgen.py` greedy answers with Hugging Face on one machine (used on a Mac with MPS).
+- `light_pairs.sh` the 0.5B and 1.5B runs against the 7B.
 
 ## Running on Kaggle or Colab
 
