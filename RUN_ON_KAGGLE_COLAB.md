@@ -25,6 +25,23 @@ from google.colab import drive; drive.mount('/content/drive')
 !cd code && python -m escalate.trace trace splits/math/train.jsonl --out-dir /content/drive/MyDrive/icml_runs
 ```
 
+## Inputs of the baselines
+State of the last prompt token for all splits (one T4 is enough, no earlier run needed):
+
+```
+!cd code && python -m escalate.prompt_states splits/math/train.jsonl:2000 splits/math/dev.jsonl splits/math/cal.jsonl splits/math/test.jsonl --out-dir runs/math
+!cd code && python -m escalate.prompt_states splits/mmlu_pro/train.jsonl:2000 splits/mmlu_pro/dev.jsonl splits/mmlu_pro/cal.jsonl splits/mmlu_pro/test.jsonl --out-dir runs/mmlu_pro
+```
+
+P(True) needs vLLM and the `.small.jsonl` files of the earlier runs in the same folder:
+
+```
+!cd code && python -m escalate.verbal splits/math/dev.jsonl splits/math/cal.jsonl splits/math/test.jsonl --out-dir runs/math
+```
+
+On Kaggle the same steps are the jobs `prompts`, `verbalmath` and `verbalmmlu` of `kaggle/run_job.py`. Attach the
+earlier runs with `RUNS=` for the last two.
+
 ## After a session ends
 Run the same command. It prints "k of n batches already done" and continues. When all batches are
 done it writes `<dataset>_<split>.features.npz` and `.small.jsonl` for `probe.py`.
