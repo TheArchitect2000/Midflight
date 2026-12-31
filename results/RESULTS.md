@@ -86,6 +86,36 @@ with the offline scores wherever the live tokens matched the stored vLLM tokens 
   run time. The hook adds 2.4% (63.6 against 62.1 ms per token without it).
 - Output: `icml2027/code/runs/livecheck_v1/livecheck.json`.
 
+## Exact law of the unrescued rate
+
+The threshold is the j-th smallest score among the wrong calibration answers, j = floor(alpha (n + 1)).
+For i.i.d. questions the risk of this threshold follows min(pi, Beta(j, n + 1 - j)), where pi is the error
+rate of the small model, and the number of unrescued errors in a test set is beta-binomial. This holds for
+any probe (`escalate/exact.py`, checked with 20,000 synthetic draws per setting).
+
+| Dataset | alpha | Expected | 95% band | Geometry | Logits | Both |
+|---|---|---|---|---|---|---|
+| MATH | 0.01 | 0.96% | 0.2 to 2.0% | 1.6% | 1.4% | 1.2% |
+| MATH | 0.05 | 4.96% | 3.0 to 7.2% | 5.8% | 5.8% | 6.2% |
+| MATH | 0.10 | 9.96% | 7.2 to 13.0% | 11.2% | 10.6% | 11.0% |
+| MMLU-Pro | 0.01 | 1.00% | 0.6 to 1.6% | 0.9% | 1.1% | 0.9% |
+| MMLU-Pro | 0.05 | 5.00% | 4.0 to 6.1% | 5.0% | 5.5% | 4.7% |
+| MMLU-Pro | 0.10 | 10.00% | 8.5 to 11.5% | 9.8% | 10.0% | 9.8% |
+
+All 18 rates are inside the band. On MATH all nine are above the expected value. They share the same 500
+questions, and MATH-500 comes from the test set of MATH while the calibration questions come from its training set.
+
+A rule with risk r escalates at least pi - r of the requests, whatever it reads (the same bound is known for
+abstention, Kotte 2026, arXiv:2606.29054). At a risk of 5% this is 26.4% on MATH and 40.5% on MMLU-Pro. A score
+without information escalates 1 - r/pi, i.e. 84.1% and 89.0%.
+
+## What the early probes read
+
+Share of the absolute weight on the first generated state (15 of 81 features), `results/weight_shares.json`:
+46%, 44%, 43%, 39% on MATH and 57%, 45%, 51%, 39% on MMLU-Pro at 32, 64, 128 and 256 tokens; 16% and 20% at
+the end. The AUROC does not change between 32 and 256 tokens. This suggests that much of the early signal is
+already there when the question has been read. A probe on the last prompt token has to confirm it.
+
 ## Caveats
 
 - The gap between the two models is small: the large model is right and the small model wrong
@@ -94,8 +124,11 @@ with the offline scores wherever the live tokens matched the stored vLLM tokens 
 - 10.6% of the small model's answers hit the 1,024-token limit and count as wrong.
 - One model pair (Qwen2.5 7B and 32B). Probes are fit per dataset; cross-dataset transfer is not tested.
 - The risk guarantee is marginal and holds under exchangeability. Over 100 re-splits of
-  calibration and test, the mean unrescued rate was 4.7% at alpha 0.05 and was above alpha in
-  25% of re-splits, as expected for an in-expectation bound.
+  calibration and test, the mean unrescued rate on MATH was 4.7% at alpha 0.05 and was above alpha in
+  25% of re-splits. The exact law above gives 4.96% and 43% for these sample sizes, so 25% is lower than
+  expected. All rows use the same 100 re-splits, so this can be chance. Repeat the check with
+  `python -m escalate.evaluate runs/math math --reps 1000` before quoting it.
+  On MMLU-Pro the two agree (49% and 49%).
 - Probes are pickled with scikit-learn 1.10.0. Load them with that version; 1.6.1 fails with
   `'LogisticRegression' object has no attribute 'multi_class'`.
 

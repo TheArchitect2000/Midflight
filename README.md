@@ -30,6 +30,12 @@ plumbing only; the numbers mean nothing.
 - `escalate/crc.py` threshold choice and the sequential stopping rule.
 - `escalate/evaluate.py` test metrics, cost, answer-time-only baseline, and a 100-resplit check of the risk bound.
 - `escalate/large.py` large-model answers through any OpenAI-compatible endpoint.
+- `escalate/exact.py` closed-form law of the calibrated risk, lower limit of the escalation rate, and a simulation of both.
+- `escalate/baselines.py` other signals under the same calibration (single states, output statistics, question text,
+  prompt state, P(True)), with paired bootstrap intervals against the geometry probe.
+- `escalate/ablate.py` checkpoint subsets, number of PCA components, transfer between the datasets.
+- `escalate/prompt_states.py`, `escalate/verbal.py` the two GPU passes that the prompt and P(True) baselines need.
+- `escalate/weights.py`, `escalate/tables.py`, `escalate/figures.py` probe weights, tables and figures of the paper.
 
 ## Running on Kaggle or Colab
 
@@ -89,9 +95,40 @@ On 50 test questions per dataset, every escalation decision at alpha 0.05 matche
 1 of 222 on MATH (geometry); the largest score difference was 0.015. The probes cost about 2% of the run
 time and the hook 2.4%. Result: `results/livecheck/livecheck.json`. The probes need scikit-learn 1.10.0.
 
+## Tables and figures of the paper
+
+Everything below reads `results/` and `live/` only, so it runs on a laptop in a few minutes:
+
+```
+python -m escalate.exact --simulate 20000   # results/exact_law.json, results/exact_law_simulation.json
+python -m escalate.weights                  # results/weight_shares.json
+python -m escalate.tables                   # results/tables/*.tex
+python -m escalate.figures                  # results/figures/*.pdf (uses pdflatex if it is installed)
+```
+
+All 18 reported test rates lie inside the 95% band of the exact law (`results/exact_law.json`).
+
+## Baselines and ablations
+
+The code is ready and tested on synthetic runs, but it has not been run on the real ones: it needs the
+per-question files of the MATH and MMLU-Pro runs (`*.features.npz`, `*.small.jsonl`, `*.large.jsonl`,
+`pca.npz`), which are too large for this repository. With those files in `runs/math` and `runs/mmlu_pro`:
+
+```
+python -m escalate.baselines runs/math math --out results/math/math_baselines.json
+python -m escalate.baselines runs/mmlu_pro mmlu_pro --out results/mmlu_pro/mmlu_pro_baselines.json
+python -m escalate.ablate runs/math math --what checkpoints,pca
+python -m escalate.ablate runs/math math --what transfer --other runs/mmlu_pro:mmlu_pro
+python -m escalate.tables                   # also writes results/tables/baselines.tex
+```
+
+Rows without their input are skipped. The prompt rows need `python kaggle/run_job.py prompts` (no earlier
+run needed, one T4 is enough) and the P(True) row needs the jobs `verbalmath` and `verbalmmlu`.
+
 ## Not done yet
 
-- Baselines: semantic entropy, self-consistency, P(True), prompt-only router, FrugalGPT, AutoMix,
-  Hybrid LLM, CALM-style exit, LLM-Check probe, Chain-of-Embedding.
-- AIME stress test, ablations, figures.
-- A prompt-only probe as a baseline for the early checkpoints.
+- The prompt-only probe on the real runs. It is the most important open comparison: the first generated
+  state carries 39% to 57% of the weight of the early probes, so the question alone may explain most of the signal.
+- Semantic entropy, self-consistency, FrugalGPT, AutoMix, Hybrid LLM, CALM-style exit, LLM-Check probe,
+  Chain-of-Embedding.
+- AIME stress test, a second model pair.
