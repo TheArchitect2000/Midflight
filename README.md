@@ -81,6 +81,14 @@ python -m escalate.export runs/math math --group geom --out product/math_geom
 
 MMLU-Pro uses the same commands with `splits/mmlu_pro/...` and `mmlu_pro`, and the PCA basis fit on MATH.
 
+## Live loop check
+
+`escalate/livecheck.py` runs the product probe (`live/trajescalate/runtime.py`) inside a token-by-token
+generation loop and compares its scores with the offline ones (`python kaggle/run_job.py livecheck`).
+On 50 test questions per dataset, every escalation decision at alpha 0.05 matched the offline one except
+1 of 222 on MATH (geometry); the largest score difference was 0.015. The probes cost about 2% of the run
+time and the hook 2.4%. Result: `results/livecheck/livecheck.json`. The probes need scikit-learn 1.10.0.
+
 ## Not done yet
 
 - Baselines: semantic entropy, self-consistency, P(True), prompt-only router, FrugalGPT, AutoMix,

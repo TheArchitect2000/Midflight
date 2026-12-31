@@ -69,6 +69,23 @@ What this means for the product: the router saves real compute only when the sma
 right on most requests. On MATH (small model right 69%) it uses 0.68 of always-large; on
 MMLU-Pro (right 55%) it uses 0.88.
 
+## Live generation loop
+
+`trajescalate/runtime.py` was run inside a token-by-token greedy loop of the 7B model (Hugging Face,
+fp16, 2xT4) on the first 50 test questions of each dataset, with all three probes. Scores were compared
+with the offline scores wherever the live tokens matched the stored vLLM tokens up to that checkpoint.
+
+| Dataset | Same answer | Checkpoints compared | Max abs diff (geom/logit/both) | Decision agreement at alpha 0.05 |
+|---|---|---|---|---|
+| MATH | 39/50 | 222 | 0.005 / 0.003 / 0.005 | 221/222, 222/222, 222/222 |
+| MMLU-Pro | 40/50 | 219 | 0.015 / 0.003 / 0.014 | 219/219 for all three |
+
+- Answers that differ from the stored ones come from small fp16 differences between Hugging Face and
+  vLLM; greedy decoding then takes another path. Those checkpoints are left out of the comparison.
+- Cost: 63 ms per token. Scoring all three probes takes 113-137 ms per checkpoint, about 2% of the
+  run time. The hook adds 2.4% (63.6 against 62.1 ms per token without it).
+- Output: `icml2027/code/runs/livecheck_v1/livecheck.json`.
+
 ## Caveats
 
 - The gap between the two models is small: the large model is right and the small model wrong
@@ -79,8 +96,8 @@ MMLU-Pro (right 55%) it uses 0.88.
 - The risk guarantee is marginal and holds under exchangeability. Over 100 re-splits of
   calibration and test, the mean unrescued rate was 4.7% at alpha 0.05 and was above alpha in
   25% of re-splits, as expected for an in-expectation bound.
-- `trajescalate/runtime.py` was checked against the stored test features. It has not yet been
-  run end to end inside a live generation loop.
+- Probes are pickled with scikit-learn 1.10.0. Load them with that version; 1.6.1 fails with
+  `'LogisticRegression' object has no attribute 'multi_class'`.
 
 ## Files
 

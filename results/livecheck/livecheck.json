@@ -1,0 +1,7968 @@
+{
+ "math": {
+  "summary": {
+   "questions": 50,
+   "identical_answers": 39,
+   "geom": {
+    "compared_checkpoints": 222,
+    "max_abs_diff": 0.004580405179043845,
+    "mean_abs_diff": 0.0008218418673136557,
+    "decision_agreement": 0.9954954954954955
+   },
+   "logit": {
+    "compared_checkpoints": 222,
+    "max_abs_diff": 0.0033693798277815157,
+    "mean_abs_diff": 0.00046502830528187333,
+    "decision_agreement": 1.0
+   },
+   "both": {
+    "compared_checkpoints": 222,
+    "max_abs_diff": 0.005130370116837202,
+    "mean_abs_diff": 0.0008674475517016119,
+    "decision_agreement": 1.0
+   },
+   "ms_per_token": 63.403619112752395,
+   "probe_ms_per_checkpoint_all_three_groups": 137.04856952631926,
+   "probe_share_of_time": 0.019722901683843174
+  },
+  "rows": [
+   {
+    "id": "math500-test/precalculus/807.json",
+    "n_live": 313,
+    "n_ref": 313,
+    "same_tokens": true,
+    "prefix": 313,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.08742805612354473,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46960532602239424,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.07595740628450032,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.12079067624549047,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.44104698188315083,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.13017705277761857,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.10161116990744003,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4961410219936703,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11146191894576471,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.11085262039386651,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6051311959959085,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.1315875178590213,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.20154730905935825,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.24350939909619213,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.251833130498109,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 21.36241364900002,
+    "probe_seconds": 0.5591931749999048
+   },
+   {
+    "id": "math500-test/intermediate_algebra/1994.json",
+    "n_live": 586,
+    "n_ref": 594,
+    "same_tokens": false,
+    "prefix": 18,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.842240142507857,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.48736132450099123,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8301022272832618,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.8403949348974046,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.42073725619575747,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8267092834133021,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.8942951626520472,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.47298410374868277,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8878148854898141,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7823610677995204,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5892389041983213,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7690242327702028,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7086549952705179,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5140456921176823,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6958152363309762,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 37.78314572199997,
+    "probe_seconds": 0.8942780439999751
+   },
+   {
+    "id": "math500-test/algebra/2584.json",
+    "n_live": 496,
+    "n_ref": 496,
+    "same_tokens": true,
+    "prefix": 496,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.3642587865569634,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.47789235108860467,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.368770482372799,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.15158347365447677,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4551475507240471,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.148084966090459,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.21879802472373133,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3933844630007658,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21129636131260446,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.17956089722868923,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2857445162645643,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.19294167078526409,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.057425619083496186,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1355346997729845,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.07992876245568172,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 31.658775615999957,
+    "probe_seconds": 0.516944618000025
+   },
+   {
+    "id": "math500-test/number_theory/572.json",
+    "n_live": 449,
+    "n_ref": 449,
+    "same_tokens": true,
+    "prefix": 449,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.14711717972860955,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5088821171351495,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12804365995166192,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.10281816048848269,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5273470316219323,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10188853767197192,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.081773643306806,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5551398449734248,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.08453033354333163,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.07383170524747015,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5681642347982034,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06264740709191081,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.1066649363513954,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2986548964003107,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10080924004416598,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 28.579139122000015,
+    "probe_seconds": 0.4314881369998602
+   },
+   {
+    "id": "math500-test/algebra/1349.json",
+    "n_live": 580,
+    "n_ref": 471,
+    "same_tokens": false,
+    "prefix": 76,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.12613244956580588,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.49670666251837936,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10844072944122002,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.18333192142415078,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5181156963211871,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1716833919447745,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.28182285769936194,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6176366647145868,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.26874535028757957,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.33674989210926315,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5521076615675133,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.31902738573674183,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5009571624489431,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.37104016812083246,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.49245691826794097,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 38.28104839900004,
+    "probe_seconds": 0.7660981599999559
+   },
+   {
+    "id": "math500-test/prealgebra/1622.json",
+    "n_live": 312,
+    "n_ref": 323,
+    "same_tokens": false,
+    "prefix": 217,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.2773649192835953,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5458992215032761,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.29753995341162753,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.23633880485945527,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5918038680340757,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.24511589652557583,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.146568069740747,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5926390882685503,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.15720856784424253,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.22198029370459174,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6445927197417319,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.2504339219573035,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.35844977065998196,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.30904091416657103,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3880408102492356,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 20.041606505000004,
+    "probe_seconds": 0.445200975000148
+   },
+   {
+    "id": "math500-test/number_theory/515.json",
+    "n_live": 325,
+    "n_ref": 325,
+    "same_tokens": true,
+    "prefix": 325,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.373500431246334,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.49540641998075574,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3594550720961066,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.19288110818121623,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4450009350839545,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.19455716510539312,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.31124665378147204,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.49940527669239215,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3247785004715594,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.17006620501541575,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5377359379036084,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.18893429939671066,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.13756206595421444,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.20505719734929553,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.159484100692773,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 20.741918773000066,
+    "probe_seconds": 0.37767311200013864
+   },
+   {
+    "id": "math500-test/precalculus/927.json",
+    "n_live": 696,
+    "n_ref": 696,
+    "same_tokens": true,
+    "prefix": 696,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8108472498703511,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.46411343540483585,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7264722251287841,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7653311553706525,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5155998392147334,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7536942072801595,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7740724248671986,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5008501038790181,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7552610374866559,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7763054684076804,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4617593543653672,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7464862874074133,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5597459633609034,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3668375387715663,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5301091030874863,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 44.992441171999985,
+    "probe_seconds": 0.8771898199998986
+   },
+   {
+    "id": "math500-test/algebra/2036.json",
+    "n_live": 478,
+    "n_ref": 478,
+    "same_tokens": true,
+    "prefix": 478,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.07830983882325371,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4525507796747094,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06063213103279646,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.06158102553348199,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.430834916265856,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06585084460294158,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.03986622587759023,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.38356750712889764,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.043327199166325735,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.030313783325784473,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.31671316703201874,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.03452978041018402,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.02842816257882501,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.12263825335966157,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.035146824080099205,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 30.732280816999946,
+    "probe_seconds": 0.6487711280000212
+   },
+   {
+    "id": "math500-test/prealgebra/1139.json",
+    "n_live": 1021,
+    "n_ref": 1021,
+    "same_tokens": true,
+    "prefix": 1021,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8150965809280742,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.47453399239002686,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8111419836819652,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.8387432446172974,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6313490549648993,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.846108677062422,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7844736060395043,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.691141190237824,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8003619237722939,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.850776539011341,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6440121261903745,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8515252725517342,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.8596106308957089,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.8975477250507718,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.851106206279131,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 66.99536423199993,
+    "probe_seconds": 1.272916237000004
+   },
+   {
+    "id": "math500-test/number_theory/1032.json",
+    "n_live": 416,
+    "n_ref": 416,
+    "same_tokens": true,
+    "prefix": 416,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4374444487497176,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4534802434224781,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.39697870609131847,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.29381483642242623,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.382846944728767,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.27375230085401164,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.245256190875553,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3960137742113801,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21205747483625864,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2755454557278411,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6112496062936386,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.23992077195402223,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.2944692343268365,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.32944735133283726,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.26133383074003486,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 26.5886429709999,
+    "probe_seconds": 0.4355427220000365
+   },
+   {
+    "id": "math500-test/intermediate_algebra/1197.json",
+    "n_live": 1005,
+    "n_ref": 1005,
+    "same_tokens": true,
+    "prefix": 1005,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8147856223437302,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4715117145341326,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8123541199435346,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7863125360958259,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4693710275762419,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7821471389111568,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7922739216951131,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5501090309224896,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7987194395612907,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7428133860247224,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5139959507416025,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7383770070447504,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7417628011101794,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.9392243135491978,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7577006474925218,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 65.6095237999998,
+    "probe_seconds": 1.2619803850002427
+   },
+   {
+    "id": "math500-test/number_theory/737.json",
+    "n_live": 551,
+    "n_ref": 551,
+    "same_tokens": true,
+    "prefix": 551,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.23623636147007576,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.48796374147194993,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.18898028580622844,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.1800627445867419,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.43042382743067154,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.16488689477731655,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.2990091534450172,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4398357035740257,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2742422164835356,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2764266315566561,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3951023782224691,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.25623294483811987,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.1322899920079202,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.14265698224066675,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.09935987257745561,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 35.72011849600017,
+    "probe_seconds": 0.9306810049999967
+   },
+   {
+    "id": "math500-test/geometry/248.json",
+    "n_live": 238,
+    "n_ref": 238,
+    "same_tokens": true,
+    "prefix": 238,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.0987683978869345,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5185844143337852,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11465246439643936,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.110564335017081,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4616501272897573,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11858780634907903,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.06317358562183922,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4669495557395758,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06522774646252058,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.05134828336408079,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.07582096422595651,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06439255938926368,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 15.334130246999848,
+    "probe_seconds": 0.186472050999555
+   },
+   {
+    "id": "math500-test/precalculus/1303.json",
+    "n_live": 553,
+    "n_ref": 552,
+    "same_tokens": false,
+    "prefix": 325,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4161476521465346,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5503471429717907,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.47865576787044883,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4195989330113311,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5788181908317017,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.4273771011257445,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5051692672910685,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.7643549472862555,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5702518689539658,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.423444632877203,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.7338817653646803,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.4712776816348093,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.23836214039505776,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5580960965545071,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.28643166254897656,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 35.654975982999986,
+    "probe_seconds": 0.6077606300000298
+   },
+   {
+    "id": "math500-test/precalculus/990.json",
+    "n_live": 806,
+    "n_ref": 806,
+    "same_tokens": true,
+    "prefix": 806,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8651040149002126,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.49082668015545433,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8641129175990154,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.840260247120058,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.42860769234862783,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8371759549063207,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7299071948262652,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5395994482698041,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7346350617071198,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.8138361144883708,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5900917009642096,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8343367619955318,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6355028751817698,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7639289579079724,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6749288563597837,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 52.76389734900022,
+    "probe_seconds": 1.0834373020004477
+   },
+   {
+    "id": "math500-test/intermediate_algebra/134.json",
+    "n_live": 290,
+    "n_ref": 290,
+    "same_tokens": true,
+    "prefix": 290,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4379756327848455,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.43655325590656474,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.44820241290323004,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5259948855993418,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4635797940948296,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5116370836247222,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5113920716435715,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4257795922208829,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.49080378761518434,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.47013662041104554,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4802434837937167,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4084111967651752,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.24259962107374144,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.11462438621682995,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.19099276573252869,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 18.5281045910001,
+    "probe_seconds": 0.32381639900017944
+   },
+   {
+    "id": "math500-test/precalculus/1199.json",
+    "n_live": 590,
+    "n_ref": 642,
+    "same_tokens": false,
+    "prefix": 494,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5531184133722186,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5152132250495863,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5824162241874146,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6157516323735778,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6270493743610428,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6441972962170822,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5558492680755821,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6619675394317409,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5788707592603705,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6070406684862597,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.7417896089519695,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6554006876481239,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.689798945365677,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.8556777062549626,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7563327259370066,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 38.43498187499995,
+    "probe_seconds": 0.6830474430000777
+   },
+   {
+    "id": "math500-test/geometry/434.json",
+    "n_live": 428,
+    "n_ref": 426,
+    "same_tokens": false,
+    "prefix": 201,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5866367926703456,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5411337901515477,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5532427004159727,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6152567891738004,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46771879331423794,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5899482837565159,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6828179431517803,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5627400690450125,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6684131613694886,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6472378693547043,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7008268034788742,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.608280525791534,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.3546899405576483,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3757480632509187,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.33007097803841035,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 27.66105348699989,
+    "probe_seconds": 0.5336261829997966
+   },
+   {
+    "id": "math500-test/intermediate_algebra/1000.json",
+    "n_live": 927,
+    "n_ref": 856,
+    "same_tokens": false,
+    "prefix": 225,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6788679477991518,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.45732458192960307,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6829569085239202,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5456131407287482,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4444512223698262,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5512686974131694,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.47031935095777583,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4953871146166599,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.46072193423155366,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6667377195887669,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7530913815584411,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6991955421303817,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.8652610884790329,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.9510132627280289,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8811489202149964,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 60.4380194979999,
+    "probe_seconds": 1.2961539839998295
+   },
+   {
+    "id": "math500-test/algebra/1098.json",
+    "n_live": 175,
+    "n_ref": 175,
+    "same_tokens": true,
+    "prefix": 175,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.12677663254341132,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5074322039179167,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1086158124704902,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.24138780950816507,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5409727359677577,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.23548827737258002,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.17875178335124764,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4992535650651149,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1736701824751854,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.17830921294033605,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.10593251132048624,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.20319913966181083,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 11.209592300000168,
+    "probe_seconds": 0.26237254199986637
+   },
+   {
+    "id": "math500-test/intermediate_algebra/607.json",
+    "n_live": 914,
+    "n_ref": 914,
+    "same_tokens": true,
+    "prefix": 914,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8316694719633343,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4978318876802433,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8063955640646322,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.8268532915775038,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6234191008761623,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8457461068397049,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7920256941154257,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6202518313836428,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8090446852381833,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7319578340316265,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5614522141770337,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7626623392443976,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7905551977908697,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.8705197217189186,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8076593362193306,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 59.43681983700003,
+    "probe_seconds": 1.2707283459999417
+   },
+   {
+    "id": "math500-test/algebra/1837.json",
+    "n_live": 761,
+    "n_ref": 761,
+    "same_tokens": true,
+    "prefix": 761,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.7838744704764816,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5899478307153748,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.783231567087973,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.655756500673819,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6910270417475433,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.679312556941806,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6964046109206065,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.690590421996856,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7278782412379887,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6680975155169427,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7071814737332142,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6869736925386783,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.36770211546879034,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.66420269617084,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.3531539015414114,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 49.667623381999874,
+    "probe_seconds": 1.1312689900000805
+   },
+   {
+    "id": "math500-test/algebra/2193.json",
+    "n_live": 580,
+    "n_ref": 580,
+    "same_tokens": true,
+    "prefix": 580,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.3294855321969736,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46241118927996694,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.30462659222433947,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.23549156689266765,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4036104121031132,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2249248394935623,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.22179390239978003,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3099805015841396,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2206964159873121,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.1324949675608756,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.22849132795523422,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.13027415386593091,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.0857710096585047,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.11717294342545893,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.09053045024340849,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 37.237832978999904,
+    "probe_seconds": 0.7298436139999467
+   },
+   {
+    "id": "math500-test/algebra/2427.json",
+    "n_live": 455,
+    "n_ref": 455,
+    "same_tokens": true,
+    "prefix": 455,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5948116964594572,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5867598019119991,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6763564319262619,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7472942677567326,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.666947891940602,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7714613145040634,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7236216526077155,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.611074409281906,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7285514445685316,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.5396075707377708,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.55826346369399,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5542024772421343,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6396824500241062,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.43262719471930733,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.641371515128624,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 29.237796205999985,
+    "probe_seconds": 0.47392586699970707
+   },
+   {
+    "id": "math500-test/intermediate_algebra/1388.json",
+    "n_live": 864,
+    "n_ref": 864,
+    "same_tokens": true,
+    "prefix": 864,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5852626503918611,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46114891052131146,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5599736511634018,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7301088570408611,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4990664242003146,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7230065850367011,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7561935404948466,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4156611947496661,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7565797948727028,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7482223432518041,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.3781318674080012,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7232035881509568,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.3774022857658996,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.7095435131867206,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.3680433988134895,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 56.23697324699992,
+    "probe_seconds": 1.1713417450000634
+   },
+   {
+    "id": "math500-test/counting_and_probability/525.json",
+    "n_live": 376,
+    "n_ref": 376,
+    "same_tokens": true,
+    "prefix": 376,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.728670098779482,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.48683228506733756,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7043201840676857,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6454201210896466,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4941025397512001,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6339304738262436,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7387814093854222,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4602106285706269,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7167893419419897,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6998448944163577,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5061415092467118,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6257127444477669,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.2865700121587312,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.19636457092329135,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21585775539666519,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 24.025204120999888,
+    "probe_seconds": 0.3781190769998375
+   },
+   {
+    "id": "math500-test/prealgebra/1840.json",
+    "n_live": 350,
+    "n_ref": 350,
+    "same_tokens": true,
+    "prefix": 350,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.2053334309600263,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5082925406139815,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.18641848938686087,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.21018567293707002,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5273795459102738,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2146414670291644,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.11389899114082418,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.479646908892975,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11065913116916659,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.06629693725753691,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3957665826703576,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.0622634119088237,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.046489968820586015,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.12519117476111513,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.04227774554365274,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 22.48333449100005,
+    "probe_seconds": 0.37627611900052216
+   },
+   {
+    "id": "math500-test/precalculus/779.json",
+    "n_live": 320,
+    "n_ref": 320,
+    "same_tokens": true,
+    "prefix": 320,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.19124200984763925,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4549614678946357,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.15996435807115764,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.23383976551457697,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4817987069697049,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2340456405251732,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.22744071383235437,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5154530161869063,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.22199885665786784,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.11933853681650737,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5203585298843615,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11661773242741649,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.12475689631084093,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.19196415443547124,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.13495332117501532,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 20.48291485300001,
+    "probe_seconds": 0.41985034699973767
+   },
+   {
+    "id": "math500-test/counting_and_probability/666.json",
+    "n_live": 556,
+    "n_ref": 556,
+    "same_tokens": true,
+    "prefix": 556,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.3118375965924027,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5392749955590823,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.31924289948807133,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.38487135558748264,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6382252363283714,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.3883427046140793,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.45093830078979114,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6494254167857574,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.4501513484371957,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.1564976139464292,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6272244098381639,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.16545326494951662,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.1463327954722554,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.43172676958277406,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.14853909706678545,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 35.68753613999979,
+    "probe_seconds": 0.5766239869999481
+   },
+   {
+    "id": "math500-test/number_theory/864.json",
+    "n_live": 392,
+    "n_ref": 392,
+    "same_tokens": true,
+    "prefix": 392,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.11238488573795084,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4576216486875031,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11649801667246891,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.18736175018491896,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3847542505726109,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.18532391705642035,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.12708956167867308,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.41906164928045014,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.13333552855591033,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.08533460790206822,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3827685417955466,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.08911134887597859,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.056101724635498916,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1165661712976975,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.05524348317574711,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 25.29247403400018,
+    "probe_seconds": 0.6586224630002562
+   },
+   {
+    "id": "math500-test/prealgebra/1302.json",
+    "n_live": 385,
+    "n_ref": 385,
+    "same_tokens": true,
+    "prefix": 385,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.07122817917530129,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5010723721213423,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06183192524389014,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.054060897219019625,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5223647722547395,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.05409374922779504,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.06063044242247653,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5255525653395815,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06537646247050409,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.0510717491126864,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4761498251347622,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.0564309090019586,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.1560653566878159,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1627837527354137,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.17983452601568753,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 24.584561869000026,
+    "probe_seconds": 0.39248653399999966
+   },
+   {
+    "id": "math500-test/counting_and_probability/134.json",
+    "n_live": 334,
+    "n_ref": 334,
+    "same_tokens": true,
+    "prefix": 334,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.3060697233789014,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4894753492376944,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.28581375044912394,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.40375842958980873,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4394356211477916,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.369270316254348,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5921009259044191,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5204421622797518,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5387576671695369,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.542128568342521,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6495912203132586,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.4636893677191359,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.2528366925190304,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.32325973752086457,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21052686471934445,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 21.488208643000007,
+    "probe_seconds": 0.4953981420001128
+   },
+   {
+    "id": "math500-test/algebra/1072.json",
+    "n_live": 870,
+    "n_ref": 870,
+    "same_tokens": true,
+    "prefix": 870,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5211423025614466,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.44985935073092576,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5204197608022907,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.36535450496402505,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4529154918450241,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.36909715194001597,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.42857437899215256,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46111775463175947,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.43354102736395583,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.23113369124938538,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.42856346758175434,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.24239267227390507,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.48930362966340113,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.7119267931231404,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5234640472470868,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 56.53437390199997,
+    "probe_seconds": 1.1947327840000526
+   },
+   {
+    "id": "math500-test/counting_and_probability/119.json",
+    "n_live": 689,
+    "n_ref": 689,
+    "same_tokens": true,
+    "prefix": 689,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4092148500655455,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4304289048416281,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.44451413860471856,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.3128302836670541,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3544966925911325,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3020056871010621,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.19355230417710123,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.32039087874978306,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1815364680061491,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2577605896110514,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.38041807845058023,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.25895319821459717,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.10965086160883665,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.33023523349199724,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10669336386819674,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 44.42236679200005,
+    "probe_seconds": 0.902737781000269
+   },
+   {
+    "id": "math500-test/number_theory/627.json",
+    "n_live": 491,
+    "n_ref": 491,
+    "same_tokens": true,
+    "prefix": 491,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.1744663330346585,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4712705236513912,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.15072098113012963,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.19418364514846773,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.41689363355698233,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.17173231642527195,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.16471430714239965,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.42327332671114115,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.15516537021681417,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.1538735675079218,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3983623411485227,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.15128206596675015,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.10381261116470257,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.20720341692023447,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.09591669013774731,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 31.40810569999985,
+    "probe_seconds": 0.49694329000021753
+   },
+   {
+    "id": "math500-test/intermediate_algebra/428.json",
+    "n_live": 816,
+    "n_ref": 817,
+    "same_tokens": false,
+    "prefix": 675,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.40229048591441363,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4409513402214553,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.40579646593438756,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5010048937267361,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.47867886275562904,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5029128743053939,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.40557188084166235,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5159608832379287,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.41861100819368646,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.5205782248207846,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4965235185534968,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5163084406581435,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.36577296220516975,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5595309610840515,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3837243595539248,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 52.89359711599991,
+    "probe_seconds": 1.119117188999553
+   },
+   {
+    "id": "math500-test/geometry/967.json",
+    "n_live": 349,
+    "n_ref": 349,
+    "same_tokens": true,
+    "prefix": 349,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.1667870126315877,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.45937590595440325,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.14050686395622922,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.22661600890591635,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4989161318371519,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.22526782362999648,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.3090932923159324,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.7396289598961081,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.3449381898107443,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.24423711633568218,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.7964043883206919,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.2958900906403571,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.2974724360760027,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5020403102269856,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.36766541750018555,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 22.408419374999994,
+    "probe_seconds": 0.48941243900026166
+   },
+   {
+    "id": "math500-test/algebra/24.json",
+    "n_live": 312,
+    "n_ref": 312,
+    "same_tokens": true,
+    "prefix": 312,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.13819021939840945,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5204366952305539,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1310727770935482,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.09145478094567105,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4695741807208919,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.0871342746341986,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.058620041234345846,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4827507394942954,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.05385130971913378,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.08290354880115718,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.40920601256320394,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06882346209186359,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.08800626762364344,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.09969646964589896,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.07060423831851848,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 20.113046381000004,
+    "probe_seconds": 0.5077022680002301
+   },
+   {
+    "id": "math500-test/number_theory/45.json",
+    "n_live": 468,
+    "n_ref": 468,
+    "same_tokens": true,
+    "prefix": 468,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.14343159320558915,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46631683022219506,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11533856706272146,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.1261460022115478,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4217518741158139,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.11331061352955292,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.12663616115281448,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.457956154260938,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12205499736804978,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.31561872273239416,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.36944477481984517,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3004666162873447,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.12053617657146316,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.12608591740874248,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10210036695830432,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 29.90580427399982,
+    "probe_seconds": 0.4548437550001836
+   },
+   {
+    "id": "math500-test/prealgebra/930.json",
+    "n_live": 346,
+    "n_ref": 346,
+    "same_tokens": true,
+    "prefix": 346,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.3339624130448597,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4956090967840466,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3116661026655267,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.3586321067880509,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.48267299314440854,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3464814783876525,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.27697140783895524,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.48139244312577534,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.29936480175587643,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2849477402797784,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5119962889646469,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3141971663137984,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.272704984311474,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.17879472105533467,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3251527623333604,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 22.22823101599988,
+    "probe_seconds": 0.37500884499922904
+   },
+   {
+    "id": "math500-test/geometry/627.json",
+    "n_live": 854,
+    "n_ref": 854,
+    "same_tokens": true,
+    "prefix": 854,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.42563191090578645,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.49959969725050424,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.42800321107886113,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.3915813524072764,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.43092036768841574,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3698332590623807,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.46305846613959556,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.45770253845132036,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4423500585800364,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.5068990379932744,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3774432000966178,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.46306216899398855,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.37193917194148407,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6797811177717482,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.37492479865731226,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 55.37828233400023,
+    "probe_seconds": 1.0917548510005872
+   },
+   {
+    "id": "math500-test/algebra/2214.json",
+    "n_live": 320,
+    "n_ref": 320,
+    "same_tokens": true,
+    "prefix": 320,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.3728669246154866,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4663293383905658,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3472631076290657,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.2934384952645015,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5076773246842614,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2926019412310383,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.21452020247699646,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.49048784790372724,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21784479177018448,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.09397125284741312,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.39231043211740485,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.09432919311425295,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.04253756455778083,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.06547243283150275,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.04702655738617261,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 20.446674554999845,
+    "probe_seconds": 0.36319915200010655
+   },
+   {
+    "id": "math500-test/intermediate_algebra/1454.json",
+    "n_live": 640,
+    "n_ref": 640,
+    "same_tokens": true,
+    "prefix": 640,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8501981095825368,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.44391264198634667,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8563920763670989,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.9004904640129053,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4299087281795061,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8923670664542923,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7906122339441852,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.3833768940304493,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7739723210472841,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.8240897732111502,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.3551396312239526,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8114269388859747,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.9044052638481369,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5688927309472325,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.8928921910687319,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 41.30522224100014,
+    "probe_seconds": 0.7971115239997744
+   },
+   {
+    "id": "math500-test/prealgebra/1558.json",
+    "n_live": 504,
+    "n_ref": 590,
+    "same_tokens": false,
+    "prefix": 50,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.3988327322207371,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5501564808670218,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4259050419368941,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5988358014445525,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.561050949796456,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6180205447677906,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5780758443243215,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5634187587762219,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6099370713857106,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6300172790992353,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6094132986623553,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6434530663012615,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.37589571639005337,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.35026845877743634,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4395255972429191,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 32.27523871299991,
+    "probe_seconds": 0.5113287230005881
+   },
+   {
+    "id": "math500-test/geometry/178.json",
+    "n_live": 389,
+    "n_ref": 389,
+    "same_tokens": true,
+    "prefix": 389,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.13740009524130004,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46271309921852005,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.13846130573852303,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.15047456266795023,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4000844950070403,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.15031384512007426,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.18148155360605397,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5207062099049431,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.18760729165442636,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2450986044145392,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5562496354604465,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.23539332858247883,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.1368253434026052,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1537425758011396,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12718346996000773,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 25.067507820999708,
+    "probe_seconds": 0.6331182909998461
+   },
+   {
+    "id": "math500-test/precalculus/285.json",
+    "n_live": 1011,
+    "n_ref": 1011,
+    "same_tokens": false,
+    "prefix": 98,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4316363191568211,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4727670658296223,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4474493159037427,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.46483199212605075,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4483338059010822,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.47103619336293134,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5171828293410624,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5493523763136967,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5504948240934447,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.31659770093911727,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4288932518697126,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3494184711112274,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5413227887199091,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.8629864387674275,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5475605843902317,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 65.96742127299967,
+    "probe_seconds": 1.365906941999583
+   },
+   {
+    "id": "math500-test/algebra/305.json",
+    "n_live": 426,
+    "n_ref": 431,
+    "same_tokens": false,
+    "prefix": 268,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4911218513242286,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.47702289883403903,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.48746849108674567,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5287473721074544,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4366636158935013,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5249677757768506,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.39268325090883976,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4529754720269395,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3924146690223514,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.21847359837405447,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4690163539331155,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21832422269238105,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.12688203602289294,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2391635811975594,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12978471817949927,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 27.155287031999706,
+    "probe_seconds": 0.383553326999845
+   },
+   {
+    "id": "math500-test/algebra/1265.json",
+    "n_live": 249,
+    "n_ref": 249,
+    "same_tokens": true,
+    "prefix": 249,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.13647222682158422,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.509762040685717,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12350412912068749,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.06938853618141884,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5961450804570037,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.07272846134334823,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.1222158767374469,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5463441594185448,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12272435451989974,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.04618827036864888,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1538617817915281,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.0570087398268339,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 15.95625391800013,
+    "probe_seconds": 0.3865189780003675
+   },
+   {
+    "id": "math500-test/prealgebra/1388.json",
+    "n_live": 280,
+    "n_ref": 280,
+    "same_tokens": true,
+    "prefix": 280,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.06376336503555936,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5248769683765191,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.07826365330530119,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.06459831130771032,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4527924961022064,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06839630481718093,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.10177678911270581,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3766717957361802,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10107922406374885,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.05998669171034217,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3315409252032957,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06149967150111943,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.0333325581835655,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.047833864453146246,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.03852029563719767,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 17.891146599999956,
+    "probe_seconds": 0.3088772510000126
+   }
+  ]
+ },
+ "mmlu_pro": {
+  "summary": {
+   "questions": 50,
+   "identical_answers": 40,
+   "geom": {
+    "compared_checkpoints": 219,
+    "max_abs_diff": 0.014742432632270375,
+    "mean_abs_diff": 0.0007882467602865219,
+    "decision_agreement": 1.0
+   },
+   "logit": {
+    "compared_checkpoints": 219,
+    "max_abs_diff": 0.0033901133755218638,
+    "mean_abs_diff": 0.0007107388869795198,
+    "decision_agreement": 1.0
+   },
+   "both": {
+    "compared_checkpoints": 219,
+    "max_abs_diff": 0.014422723210555488,
+    "mean_abs_diff": 0.0008541918190251269,
+    "decision_agreement": 1.0
+   },
+   "ms_per_token": 63.779523946856635,
+   "probe_ms_per_checkpoint_all_three_groups": 113.42797588702783,
+   "probe_share_of_time": 0.019396091485339467
+  },
+  "rows": [
+   {
+    "id": "mmlupro-3376",
+    "n_live": 401,
+    "n_ref": 401,
+    "same_tokens": true,
+    "prefix": 401,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6116768185360918,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4747230910357335,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.618400368694866,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6285207807191359,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6213635102787105,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7352685096252354,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7416213652000274,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5927127996408997,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7600848667387055,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6027192950279349,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5190368610985271,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5846403085901485,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5676923397156076,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4898895002247332,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5522678129369991,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 25.89348943599998,
+    "probe_seconds": 0.5031576930000483
+   },
+   {
+    "id": "mmlupro-8800",
+    "n_live": 157,
+    "n_ref": 157,
+    "same_tokens": true,
+    "prefix": 157,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.2936062983076593,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4465901414097347,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2967616070057243,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.21305729163956977,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2891086590913629,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.24384758160160813,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.2848907252824809,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.16173383227697033,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2700893924904721,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.1940541615777531,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.06923669751238586,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1609376893974398,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 10.100698546999865,
+    "probe_seconds": 0.13276388000031147
+   },
+   {
+    "id": "mmlupro-3604",
+    "n_live": 403,
+    "n_ref": 403,
+    "same_tokens": true,
+    "prefix": 403,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.38026871891217495,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.48561041725674686,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.39059963856712315,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4118993243572468,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.40872934670873945,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.398078586018862,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.3643145678894697,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3702153566964682,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.34642316878552987,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2727313373214189,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.37350985123866004,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.28008018308847976,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.17243688089979967,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2251701532884677,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1528839241553786,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 26.059673879,
+    "probe_seconds": 0.500819484999738
+   },
+   {
+    "id": "mmlupro-9865",
+    "n_live": 628,
+    "n_ref": 696,
+    "same_tokens": false,
+    "prefix": 591,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.46728775280645096,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5369570720826959,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.45757982852605183,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5927858151948471,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.3911084459169521,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5955352391814251,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6007561376583574,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.46412134133197047,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5901616614296149,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6966458140990689,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5125005707221684,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6826171927348823,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6621100414560515,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5526020013497477,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6440062566353867,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 41.06938111799991,
+    "probe_seconds": 1.0547645589995227
+   },
+   {
+    "id": "mmlupro-1224",
+    "n_live": 274,
+    "n_ref": 274,
+    "same_tokens": true,
+    "prefix": 274,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8670625139933271,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5175910673303168,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8635085625568584,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7309758421889756,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5808404399050128,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8409911467406932,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.8101898144961266,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5298418616715154,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8008532644446301,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.8625410849465048,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6343767790566127,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8445014538298016,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.769398376610501,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6453898917323405,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8102084312613304,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 18.16157725200037,
+    "probe_seconds": 0.46646670999962225
+   },
+   {
+    "id": "mmlupro-6825",
+    "n_live": 331,
+    "n_ref": 331,
+    "same_tokens": false,
+    "prefix": 188,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.28521240818624655,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4313387785610403,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2809869171279112,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.34004627910056445,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4774819873472294,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.32658054510086515,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.4296164151096647,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4666651815212473,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4492967988767281,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.35105342373618537,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.45164373137683966,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.36011933749546254,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.3366211316613429,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.42065662918072894,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.34921041375278233,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 21.50432528200008,
+    "probe_seconds": 0.6562934549997408
+   },
+   {
+    "id": "mmlupro-6355",
+    "n_live": 507,
+    "n_ref": 507,
+    "same_tokens": true,
+    "prefix": 507,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5591827955588807,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6052890010826969,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5865733818411489,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.499577577060985,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6178513078160803,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5798178249188338,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.583985698651709,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6116372510550323,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5982777290150085,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7637567919161293,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6203732057153355,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7306563604637195,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.567744912669582,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6413960729585981,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5612975205495141,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 32.59002961499982,
+    "probe_seconds": 0.46961968399955367
+   },
+   {
+    "id": "mmlupro-1651",
+    "n_live": 565,
+    "n_ref": 565,
+    "same_tokens": true,
+    "prefix": 565,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.7720241153979768,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6310509488511017,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7824834516611604,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7375298703899673,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7486722050926984,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.83521150065569,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7777355182116125,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.713899922781213,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8151165796834092,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6130920459194624,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6346341918719247,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.641047327385026,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7009849714323061,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7957663625112876,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7416289964780166,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 37.47195222500022,
+    "probe_seconds": 0.84589858299978
+   },
+   {
+    "id": "mmlupro-4068",
+    "n_live": 1024,
+    "n_ref": 1024,
+    "same_tokens": true,
+    "prefix": 1024,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5393203046002945,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.37833513846147065,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5425283477006999,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5813528905718914,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4112972833144371,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6507086395678106,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.695816006623102,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.37990670034603724,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6649381055205001,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6761130127173859,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4334511709060775,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6361884820946183,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6021693316876362,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.8505179126040067,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6191403708344309,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 67.20877308299987,
+    "probe_seconds": 1.254967661000137
+   },
+   {
+    "id": "mmlupro-3940",
+    "n_live": 526,
+    "n_ref": 526,
+    "same_tokens": true,
+    "prefix": 526,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.40439999507964763,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46177809224695915,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.43231934988373527,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.34361019459792613,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4525129693146735,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3881444926440542,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.42012517316080444,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4468983832140745,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4063745879839917,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.3588715443813356,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3751763444688508,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.31625901288112085,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.427592018387783,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.43622333091295523,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.446188203910341,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 33.918168483000045,
+    "probe_seconds": 0.6033670219999294
+   },
+   {
+    "id": "mmlupro-3422",
+    "n_live": 381,
+    "n_ref": 381,
+    "same_tokens": true,
+    "prefix": 381,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.737939192102035,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5906990927602959,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.76927555545154,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7274036070182613,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6929575399557137,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7546786316950048,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6772279000732764,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6916975732458065,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7357688053960064,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6695442173832965,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5971528905042681,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6754524846287294,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5963257625217062,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6339349854799335,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5752105021723426,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 24.940407761000188,
+    "probe_seconds": 0.5688173289995575
+   },
+   {
+    "id": "mmlupro-603",
+    "n_live": 139,
+    "n_ref": 139,
+    "same_tokens": true,
+    "prefix": 139,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.2145223607343092,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4615397753888444,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.20850673961763494,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.1344721984108968,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.40481566015299253,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12052244411153112,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.11360618689981325,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.34329000467620413,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.1208784616338287,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.09306618398072113,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1179365914324044,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10670273494475824,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 8.94545789699987,
+    "probe_seconds": 0.1325574209995466
+   },
+   {
+    "id": "mmlupro-2869",
+    "n_live": 364,
+    "n_ref": 364,
+    "same_tokens": true,
+    "prefix": 364,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.31815453808557576,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.442661104321618,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.29935050965680227,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.32107074692048077,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.41061135021027517,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.26996485274943544,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.24794604970255604,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.423760504247128,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.25461711349226096,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.37195938808337314,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3943626766194537,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3967007771286911,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.4448245657452711,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3152486636388257,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.43594220454999916,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 23.565038773000197,
+    "probe_seconds": 0.49625903600099264
+   },
+   {
+    "id": "mmlupro-7827",
+    "n_live": 201,
+    "n_ref": 201,
+    "same_tokens": true,
+    "prefix": 201,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.12894058159059055,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.43925691011978807,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12899367082515095,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.13244083220332464,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3488387592087744,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12047633305752584,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.0868944257705714,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3607849639466319,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.09262443781535357,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.0929123547225895,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1403622429766434,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.10110061047202468,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 12.892602159000035,
+    "probe_seconds": 0.16811907300007078
+   },
+   {
+    "id": "mmlupro-8489",
+    "n_live": 228,
+    "n_ref": 199,
+    "same_tokens": false,
+    "prefix": 155,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.09052233840143975,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.31918585400610117,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.09253124153251541,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.06501332622092446,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.257455609835808,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06092585592231661,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.03618405083923331,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2418557636432376,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.04549917067218342,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.10001612412278009,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.11341439446963321,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.09697901721603125,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 14.550154038000073,
+    "probe_seconds": 0.16555042000072717
+   },
+   {
+    "id": "mmlupro-2091",
+    "n_live": 434,
+    "n_ref": 434,
+    "same_tokens": true,
+    "prefix": 434,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5260462610623187,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4660766915778795,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5077048623652118,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.49870079105762233,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4031869122111606,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5083465966477164,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.4147170676914837,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.37866849230809607,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.41290906179589787,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.5200286783482434,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.454142792360257,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5049675353174302,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5742977305517943,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5443100074121581,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5578660637961564,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 27.930678987999727,
+    "probe_seconds": 0.448443875999601
+   },
+   {
+    "id": "mmlupro-9458",
+    "n_live": 717,
+    "n_ref": 717,
+    "same_tokens": true,
+    "prefix": 717,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6444947672237259,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5596404076122725,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6399894180503453,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5646032679435946,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5641508210587958,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5751351293515814,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6345668199236197,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.45272934996633024,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6305130118092721,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6070028558003835,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.44597256640731486,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5957751351615158,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7344733809682209,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6113341343507432,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7154708248442228,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 47.201743736000026,
+    "probe_seconds": 1.370727440000337
+   },
+   {
+    "id": "mmlupro-8959",
+    "n_live": 770,
+    "n_ref": 770,
+    "same_tokens": true,
+    "prefix": 770,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.7272035338601085,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5865725278074249,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7209178585399766,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5614138540621987,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.611183858478675,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7015345594908006,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6388393087309713,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5533019452492411,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6728635848101602,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7187851102677426,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5427287268099065,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7012635332630187,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6920384331566728,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7217887897569962,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7160987814596288,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 50.40611854100007,
+    "probe_seconds": 0.8754224770000292
+   },
+   {
+    "id": "mmlupro-1691",
+    "n_live": 714,
+    "n_ref": 680,
+    "same_tokens": false,
+    "prefix": 390,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.9802921048494407,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5340876783972334,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.9803191408073367,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.9188815398698792,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5324914331903575,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.9598189183227392,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.9596654817874248,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.626431959793972,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.9594672509736417,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.9178135277963727,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6458557053884499,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8993003154695117,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.9396365773042956,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.8189142973088357,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.9430426711533884,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 47.865122252999754,
+    "probe_seconds": 0.9191305250001278
+   },
+   {
+    "id": "mmlupro-1528",
+    "n_live": 373,
+    "n_ref": 365,
+    "same_tokens": false,
+    "prefix": 63,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6317104547164133,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5991142348062246,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6465768911422076,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7071744278578947,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6583544546963576,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7274731592983051,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7646311842771385,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6707116713948059,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7751838623326422,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7032527025828887,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.616623097653506,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6844698456876801,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.8253702671534658,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7032631609647381,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8193367981601675,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 24.547850634000042,
+    "probe_seconds": 0.40186455899993234
+   },
+   {
+    "id": "mmlupro-9391",
+    "n_live": 731,
+    "n_ref": 731,
+    "same_tokens": true,
+    "prefix": 731,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6890298849519026,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4668469976669218,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6661048217303892,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5875850174380777,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.46435746542523015,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6047365438965461,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6698841686913094,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.457313566232463,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6196642869006453,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.8076978526871941,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5550655056509796,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.787276260761201,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7778296947711832,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7037231401019722,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7840112395976462,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 47.544392391999736,
+    "probe_seconds": 0.9520409840001776
+   },
+   {
+    "id": "mmlupro-3454",
+    "n_live": 226,
+    "n_ref": 226,
+    "same_tokens": true,
+    "prefix": 226,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6338858172190294,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5295561856415365,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5901387838947295,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5681780780951696,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4160333034853635,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4841104015745896,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.4432801350567438,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.36292377373188145,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3762379414742501,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.4022103916701275,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.22686192052299295,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.40224745738143125,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 14.446477955999853,
+    "probe_seconds": 0.18094480499985366
+   },
+   {
+    "id": "mmlupro-7862",
+    "n_live": 586,
+    "n_ref": 586,
+    "same_tokens": true,
+    "prefix": 586,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.2030741873172746,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.45326007040101324,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21661904050250946,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.19788073133047696,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.38727979244027966,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.16680774905677287,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.34815826866928645,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.48368750718624454,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.34317208090471363,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.5731067020756863,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5725066167514111,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5817455817511429,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6819473616790587,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6473809105006058,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6674247566820403,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 37.74458454099977,
+    "probe_seconds": 0.7112057160002223
+   },
+   {
+    "id": "mmlupro-10134",
+    "n_live": 432,
+    "n_ref": 432,
+    "same_tokens": true,
+    "prefix": 432,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4662469828589334,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.558904300951036,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.45113258728129596,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4491465391868866,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5252161937659771,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.4760650870898438,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.315062920387158,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5047596908389508,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.31972190893295277,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.32479662737054404,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4333606502259967,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3232977925269656,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6157263210599493,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.43244335776716614,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6270645192540601,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 27.93715470899997,
+    "probe_seconds": 0.6160157009990144
+   },
+   {
+    "id": "mmlupro-6980",
+    "n_live": 515,
+    "n_ref": 515,
+    "same_tokens": true,
+    "prefix": 515,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.7049262545589751,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4188206041761087,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7096702209457746,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6131979763329757,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5000714748136248,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.651718714933519,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.4859010147262033,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4571578861317845,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.553087224382456,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.18791999192908093,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4402796223835344,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.26014628204513135,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.25859875128097204,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4755570552444436,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.35150687016738263,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 33.18887711299976,
+    "probe_seconds": 0.5748952730000383
+   },
+   {
+    "id": "mmlupro-10893",
+    "n_live": 343,
+    "n_ref": 343,
+    "same_tokens": true,
+    "prefix": 343,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.719448090532418,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6485778444383055,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7021354316710082,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6623986970123729,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7569015572327209,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7153498248403313,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7554035321136024,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6709419073356835,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.806940975296672,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6296836410074785,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5283011994659009,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6191129993310637,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5594729066208056,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5284480947593079,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5616263661202524,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 22.03784879900013,
+    "probe_seconds": 0.4368721780006126
+   },
+   {
+    "id": "mmlupro-7449",
+    "n_live": 197,
+    "n_ref": 197,
+    "same_tokens": true,
+    "prefix": 197,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5314548560448419,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5191059486950252,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5308055067413496,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.3964378427179065,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.49669179331391466,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.4146636778391705,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.38318972924940187,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4942177456105873,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.38776940609982175,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.20897346930755875,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.28704327300137894,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.22922503687335027,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 12.676583608999863,
+    "probe_seconds": 0.16429806099949928
+   },
+   {
+    "id": "mmlupro-5145",
+    "n_live": 664,
+    "n_ref": 664,
+    "same_tokens": true,
+    "prefix": 664,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.8873281083473056,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.7422907113912656,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.9118928103092059,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7575908768412595,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6753127882597838,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8100194922092048,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7346499299590271,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6191154070133693,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7961709940256431,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.726859429969412,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4994452118300268,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7088497402862843,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7932003361628145,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6600575808734462,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7688829981742604,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 43.693250584,
+    "probe_seconds": 0.910377717999836
+   },
+   {
+    "id": "mmlupro-645",
+    "n_live": 197,
+    "n_ref": 197,
+    "same_tokens": true,
+    "prefix": 197,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6501942974865466,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4490852379014387,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6680134743585772,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7507094095430437,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5202254357026607,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7948769194205643,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.8101359867720023,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5723199514888807,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8267004626298459,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7084022670250889,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.41987636633776826,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7110353704326696,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 12.62909747699996,
+    "probe_seconds": 0.160786969000128
+   },
+   {
+    "id": "mmlupro-2593",
+    "n_live": 475,
+    "n_ref": 475,
+    "same_tokens": true,
+    "prefix": 475,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.7456993492647561,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5773130677634267,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7507423309366074,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.703216119779057,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6529780005080886,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7490755016155763,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.6880898024447086,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.54750169482958,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6775957944860018,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6791962978862415,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5595937235946076,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6562617558374725,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5845646283148912,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.661796667090448,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5623436518187023,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 30.49576749300013,
+    "probe_seconds": 0.5149876670002413
+   },
+   {
+    "id": "mmlupro-9054",
+    "n_live": 138,
+    "n_ref": 138,
+    "same_tokens": true,
+    "prefix": 138,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.4920461040970963,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4717977590614444,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4859290294305365,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.24667808522841567,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5223629070256625,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.20906327139158332,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.28050208514669017,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5077021315036693,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.28317044810927317,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.18606014810779603,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.24159118532581245,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21112770173601644,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 8.878754432000278,
+    "probe_seconds": 0.12749631399992722
+   },
+   {
+    "id": "mmlupro-2162",
+    "n_live": 226,
+    "n_ref": 233,
+    "same_tokens": false,
+    "prefix": 118,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.04735976271578576,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.44665760917237607,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.04795243239210946,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.09030349685589473,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2772064029771417,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.085363815129576,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.0913063370614635,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.2292958124426878,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.08649307956864062,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.05874332649286582,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.1430907913786391,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.05917699641084472,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 14.494947865000086,
+    "probe_seconds": 0.18507907100047305
+   },
+   {
+    "id": "mmlupro-9193",
+    "n_live": 257,
+    "n_ref": 257,
+    "same_tokens": true,
+    "prefix": 257,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.15186538198627092,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46793927776857486,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.14481400005217396,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.2718466147792185,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.44234291896309824,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.23564211513172967,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.22186190651229146,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4876194561185802,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.23097932233600896,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2559535648350384,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.42534450244156696,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.2756061192623131,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.1838021891924108,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.22423077477963352,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.18694681326493634,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 16.61406981800019,
+    "probe_seconds": 0.3108122399999047
+   },
+   {
+    "id": "mmlupro-9606",
+    "n_live": 537,
+    "n_ref": 537,
+    "same_tokens": true,
+    "prefix": 537,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6586635612476178,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5391863825491242,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6305991747765376,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5564920427534567,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5187308943565134,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5546969095155379,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.696258818247414,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5470249682249949,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6739366537283528,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.7398139264661531,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5056817398544838,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7541947449516752,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.7294654677103671,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4486469468600888,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7317733496374228,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 35.1448342030003,
+    "probe_seconds": 0.8424610920005762
+   },
+   {
+    "id": "mmlupro-6555",
+    "n_live": 283,
+    "n_ref": 283,
+    "same_tokens": true,
+    "prefix": 283,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.15965104097787897,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3650025269420037,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.14982102907801415,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.40677749108250605,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3991479723273992,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3901857604633911,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.421174947521944,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3936113130151054,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.40112077987170097,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.1606475298229258,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3628405109063712,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.197993321468273,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.11240488481772476,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.18519801206645625,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.12476361036691115,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 18.544208269000137,
+    "probe_seconds": 0.3228529519992662
+   },
+   {
+    "id": "mmlupro-5797",
+    "n_live": 574,
+    "n_ref": 574,
+    "same_tokens": true,
+    "prefix": 574,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5291806618393006,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5643259151301552,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5359102548004584,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.3412648768678491,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.576351769142043,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.35139775870405426,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.37168422366172266,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6593975860818543,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.40718616484913406,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.5844118224366438,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6760403657884037,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6309965622962638,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.83123040060365,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.8305055284907616,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8451906323513598,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 36.9852135189999,
+    "probe_seconds": 0.6494144480002433
+   },
+   {
+    "id": "mmlupro-11991",
+    "n_live": 466,
+    "n_ref": 466,
+    "same_tokens": true,
+    "prefix": 466,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6328583177841918,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5332618442060759,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.65245427199938,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.8174683976963091,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.49997089652740845,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8000510584959857,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.7399691379562432,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.521967032652427,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7502472099411294,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6709194835328744,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4578952949114396,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7125280347153201,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.702021662399711,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4478838427667176,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7132153612520403,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 30.41591683500019,
+    "probe_seconds": 0.460486304000824
+   },
+   {
+    "id": "mmlupro-8573",
+    "n_live": 432,
+    "n_ref": 432,
+    "same_tokens": true,
+    "prefix": 432,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.7052529673930732,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.3787349401048244,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6993582092287234,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.7173719175571477,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.45744745317909646,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.7684595415484217,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.8569241993653524,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5532279037063448,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.8513102450684867,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.8032625509762783,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.613652422896855,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7720846522715102,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.9322104199809507,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6087880432865193,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.931955389450978,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 27.97544397799993,
+    "probe_seconds": 0.5742595010001423
+   },
+   {
+    "id": "mmlupro-6326",
+    "n_live": 287,
+    "n_ref": 287,
+    "same_tokens": true,
+    "prefix": 287,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.38858134972436426,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.367509751663962,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3842507298943653,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5060766531963945,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.47009840852388873,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5301810100660496,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.4614584039644569,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4530432611810037,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.486302969575081,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.4711243882793549,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.46383715250821916,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.46663523206622076,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.3469827999567429,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3126231411931816,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.3440121016807697,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 18.612812691000272,
+    "probe_seconds": 0.4837660209996102
+   },
+   {
+    "id": "mmlupro-5504",
+    "n_live": 283,
+    "n_ref": 283,
+    "same_tokens": true,
+    "prefix": 283,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5712770955521691,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4075129399977398,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5692238173896724,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.5223952364944886,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5028582857189634,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5385390761099145,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.4958275914793439,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.43520032667410946,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.434396607175256,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.5516146236921133,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.479083529154444,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5244490782552272,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5690308220526772,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.45149085775448333,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5487454521121226,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 18.46315321100019,
+    "probe_seconds": 0.556763305000004
+   },
+   {
+    "id": "mmlupro-11906",
+    "n_live": 686,
+    "n_ref": 444,
+    "same_tokens": false,
+    "prefix": 127,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6837714925605743,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5667579550823728,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6982660532540985,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4740732125592428,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.47826888884675167,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5180688200960728,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5082372403095083,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4265671787406781,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.467886571571853,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.549883500688659,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.481385986177765,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4953330268701844,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.6050572275984474,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.658210626865708,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6212126742857992,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 44.42623852099996,
+    "probe_seconds": 0.8635315999995328
+   },
+   {
+    "id": "mmlupro-4473",
+    "n_live": 244,
+    "n_ref": 254,
+    "same_tokens": false,
+    "prefix": 153,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.28507115388734444,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4713330916823362,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.26203006808080576,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6081102001470116,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4098047838006201,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6414484828311124,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.48164910770335995,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.38797900440131816,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.46135845115756574,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.18116891819173264,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.20715413677415423,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.21221805024379253,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 15.956352100000004,
+    "probe_seconds": 0.18896279000000504
+   },
+   {
+    "id": "mmlupro-1204",
+    "n_live": 199,
+    "n_ref": 501,
+    "same_tokens": false,
+    "prefix": 23,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6957676154638321,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6567270539983092,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6931895520393266,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.6278029695762863,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6300593482817327,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6926303749882928,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.700637344285221,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5808389289084193,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.7248497494157281,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.5433875404537617,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5454888437534388,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5750566504176063,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 12.935530718999871,
+    "probe_seconds": 0.15555170400011775
+   },
+   {
+    "id": "mmlupro-3028",
+    "n_live": 316,
+    "n_ref": 316,
+    "same_tokens": true,
+    "prefix": 316,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.26519804137847625,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5640263879561475,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.2749080950613226,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4040024733467599,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6013341566917304,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.3138597405985309,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.39539634782424143,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6639111106585835,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.38173094506912136,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.31351045549869044,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6460538807312481,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.34955579791536057,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.34944517577598444,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5736267817185347,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.3377736625024789,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 20.56967291000001,
+    "probe_seconds": 0.3654100790004122
+   },
+   {
+    "id": "mmlupro-3317",
+    "n_live": 371,
+    "n_ref": 371,
+    "same_tokens": true,
+    "prefix": 371,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.509018876198076,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4651530872118041,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.5044639170820483,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.44726023762248396,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3636761661122336,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.4265625589218674,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.3798712513208594,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3155858878213521,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.32936607376738336,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.2976909860453086,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.37035198726689295,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.28982030161175687,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.28963128488574846,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.27726844091360336,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.24641515073312514,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 23.859077675000208,
+    "probe_seconds": 0.3458348620001743
+   },
+   {
+    "id": "mmlupro-11137",
+    "n_live": 359,
+    "n_ref": 359,
+    "same_tokens": true,
+    "prefix": 359,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6801232447867138,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4763004743231019,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.6684787248762472,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4800799633672024,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4695962914237036,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.460467012598082,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.34541704375203613,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5706376192638681,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.3656506082828208,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.25905382431079715,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5989910308965078,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.30966661939533946,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.22149927336745273,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.6183563352727125,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.2614412432493941,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 23.09243785100034,
+    "probe_seconds": 0.4793953729995337
+   },
+   {
+    "id": "mmlupro-4414",
+    "n_live": 1024,
+    "n_ref": 1024,
+    "same_tokens": true,
+    "prefix": 1024,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.5859189758075309,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.6097790854799109,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5843199865364711,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4419334257403775,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5390871511264309,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5295614837010983,
+       "escalate": true
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5361913992773798,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5621448693318015,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.5894900679616608,
+       "escalate": true
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.6555795475462974,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5428325461826491,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6441109652798166,
+       "escalate": true
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.9980645577192321,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.8376228376156747,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.9979665427436217,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 67.47517643000037,
+    "probe_seconds": 1.400785346000248
+   },
+   {
+    "id": "mmlupro-7093",
+    "n_live": 357,
+    "n_ref": 357,
+    "same_tokens": true,
+    "prefix": 357,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.14421277460103799,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.43832193827268,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.14978436140744386,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.2661833239455199,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3489304602127723,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.22999345786768577,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.08972130623881022,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3290553762276713,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.08962657520652599,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.050322452196562374,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.23972518356428468,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.05519072868995287,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.0781855218297427,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.17251138175005154,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.07048069380216454,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 23.005557423000027,
+    "probe_seconds": 0.42315220500040596
+   },
+   {
+    "id": "mmlupro-10466",
+    "n_live": 514,
+    "n_ref": 535,
+    "same_tokens": false,
+    "prefix": 380,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.6138311590787577,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.5484386987560593,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.6113468261605843,
+       "escalate": true
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.4626132393577853,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5318336305344942,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.4626875309931412,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.5088218645128806,
+       "escalate": true
+      },
+      "logit": {
+       "prob": 0.4446100491413897,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.46546661469310385,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.47305891426375835,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4797705481467466,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.442506101605899,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.4702850924101123,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.5799188887968635,
+       "escalate": true
+      },
+      "both": {
+       "prob": 0.47477587714764324,
+       "escalate": true
+      }
+     }
+    },
+    "seconds": 33.255148938000275,
+    "probe_seconds": 0.7068851899998663
+   },
+   {
+    "id": "mmlupro-7733",
+    "n_live": 433,
+    "n_ref": 433,
+    "same_tokens": true,
+    "prefix": 433,
+    "checks": {
+     "32": {
+      "geom": {
+       "prob": 0.14615265490892596,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.4471950262600448,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.15716796363643515,
+       "escalate": false
+      }
+     },
+     "64": {
+      "geom": {
+       "prob": 0.1552218284028979,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.34893943337074834,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.17155830572400535,
+       "escalate": false
+      }
+     },
+     "128": {
+      "geom": {
+       "prob": 0.061846985084315964,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3676893851164252,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.07292585792812604,
+       "escalate": false
+      }
+     },
+     "256": {
+      "geom": {
+       "prob": 0.06276370375541238,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.3267722016534632,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.07336239075991649,
+       "escalate": false
+      }
+     },
+     "end": {
+      "geom": {
+       "prob": 0.05203603641621819,
+       "escalate": false
+      },
+      "logit": {
+       "prob": 0.21911594660349695,
+       "escalate": false
+      },
+      "both": {
+       "prob": 0.06077705718747438,
+       "escalate": false
+      }
+     }
+    },
+    "seconds": 27.74565057000018,
+    "probe_seconds": 0.4089498799994544
+   }
+  ]
+ },
+ "hook_overhead": {
+  "ms_per_token_with_hook": 63.61841335635464,
+  "ms_per_token_without_hook": 62.12140454642309
+ }
+}
