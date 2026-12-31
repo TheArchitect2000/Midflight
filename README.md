@@ -30,6 +30,12 @@ plumbing only; the numbers mean nothing.
 - `escalate/crc.py` threshold choice and the sequential stopping rule.
 - `escalate/evaluate.py` test metrics, cost, answer-time-only baseline, and a 100-resplit check of the risk bound.
 - `escalate/large.py` large-model answers through any OpenAI-compatible endpoint.
+- `escalate/exact.py` closed-form law of the calibrated risk, lower limit of the escalation rate, and a simulation of both.
+- `escalate/baselines.py` other signals under the same calibration (single states, output statistics, question text,
+  prompt state, P(True)), with paired bootstrap intervals against the geometry probe.
+- `escalate/ablate.py` checkpoint subsets, number of PCA components, transfer between the datasets.
+- `escalate/prompt_states.py`, `escalate/verbal.py` the two GPU passes that the prompt and P(True) baselines need.
+- `escalate/weights.py` probe weights.
 
 ## Running on Kaggle or Colab
 
