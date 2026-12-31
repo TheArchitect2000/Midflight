@@ -1,15 +1,18 @@
-# TrajEscalate probe: results on MATH (December 30, 2026)
+# TrajEscalate probe: results on MATH and MMLU-Pro (December 30, 2026)
 
 Small model Qwen2.5-7B-Instruct (fp16, greedy, 1,024 new tokens at most). Large model
 Qwen2.5-32B-Instruct-AWQ (served by vLLM, greedy). The probe reads the small model's residual
 stream at block 20 of 28 (75% depth), projects it on a 15-dimension PCA basis, and decides at
 32, 64, 128 and 256 generated tokens and at the end. Thresholds come from conformal risk control
-on 2,498 calibration questions. All numbers below are on the 500 MATH-500 test questions.
+on 2,498 calibration questions (MATH) and 3,000 (MMLU-Pro). The MATH numbers are on the 500
+MATH-500 test questions; the MMLU-Pro numbers are in their own section below.
 
 "Unrescued errors" are questions the small model got wrong and the probe did not send on. The
 calibration targets this at alpha in expectation.
 
-## Baselines
+## MATH
+
+### Baselines
 
 | | Accuracy | Compute vs always-large |
 |---|---|---|
@@ -19,7 +22,7 @@ calibration targets this at alpha in expectation.
 Compute is a proxy: generated tokens times model size (7.6B, 32.8B parameters). The small
 model's prompt tokens and the large model's prompt tokens are not counted.
 
-## Probe, alpha = 0.05
+### Probe, alpha = 0.05
 
 | Features | Escalated | Escalated before the end | Small tokens before escalating | Accuracy | Unrescued errors | Compute vs always-large |
 |---|---|---|---|---|---|---|
@@ -39,13 +42,40 @@ Probe quality on dev (AUROC for "small model will be wrong"): geometry 0.80 at 3
 and subject alone reaches 0.71, so the early geometry signal is more than question difficulty
 (it is also not available in deployment).
 
+## MMLU-Pro (3,032 test questions)
+
+The small model is wrong on 45.5% of these questions (accuracy 54.5%; always-large 66.2%), and
+the large model is right where the small model is wrong on 17.7%. Holding unrescued errors at 5%
+therefore sends most requests to the large model, whatever the features.
+
+| Features (alpha 0.05) | Escalated | Escalated before the end | Small tokens before escalating | Accuracy | Unrescued errors | Compute vs always-large |
+|---|---|---|---|---|---|---|
+| Geometry (`mmlu_pro_geom`) | 73.7% | 70.4% | 70 | 64.3% | 5.0% | 0.88 |
+| Logit statistics (`mmlu_pro_logit`) | 76.1% | 71.1% | 99 | 64.2% | 5.5% | 0.89 |
+| Both (`mmlu_pro_both`) | 74.5% | 71.0% | 72 | 64.5% | 4.7% | 0.89 |
+| Always small | 0% | | | 54.5% | 45.5% | 0.26 |
+| Always large | 100% | | | 66.2% | 0% | 1.00 |
+
+Paired bootstrap (5,000 draws), logit minus geometry: escalation rate +2.4 points (95% CI 0.8
+to 4.0), compute +1.4 points (95% CI 0.1 to 2.7). Geometry still wins, by much less than on MATH.
+
+Geometry at alpha 0.10 escalates 59.9% (compute 0.79, unrescued 9.8%); at 0.01, 90.4% (0.98, 0.9%).
+
+Dev AUROC: geometry 0.67 at 32 tokens and 0.76 at the end; logits 0.62 and 0.70. The probes
+are trained per dataset (a MATH probe is not used on MMLU-Pro). Over 100 re-splits the mean
+unrescued rate at alpha 0.05 was 5.0%, above alpha in 49% of re-splits.
+
+What this means for the product: the router saves real compute only when the small model is
+right on most requests. On MATH (small model right 69%) it uses 0.68 of always-large; on
+MMLU-Pro (right 55%) it uses 0.88.
+
 ## Caveats
 
 - The gap between the two models is small: the large model is right and the small model wrong
   on only 7.4% of test questions. Accuracy above always-large comes from escalating questions
   the small model gets wrong and keeping some the large model gets wrong.
 - 10.6% of the small model's answers hit the 1,024-token limit and count as wrong.
-- One dataset so far. MMLU-Pro is running on Kaggle.
+- One model pair (Qwen2.5 7B and 32B). Probes are fit per dataset; cross-dataset transfer is not tested.
 - The risk guarantee is marginal and holds under exchangeability. Over 100 re-splits of
   calibration and test, the mean unrescued rate was 4.7% at alpha 0.05 and was above alpha in
   25% of re-splits, as expected for an in-expectation bound.
@@ -57,6 +87,7 @@ and subject alone reaches 0.71, so the early geometry signal is more than questi
 - `math_geom/probe.joblib`: PCA basis, block index, feature columns, one logistic-regression probe with an
   elastic-net penalty (tuned on dev) per checkpoint, and thresholds for alpha 0.01, 0.05 and 0.10. Load with `joblib.load`.
 - `math_logit/`, `math_both/`: the same for the other feature sets.
+- `mmlu_pro_geom/`, `mmlu_pro_logit/`, `mmlu_pro_both/`: the same, fit on MMLU-Pro.
 - `trajescalate/runtime.py`: hooks the block, records states, scores at each checkpoint.
 - `trajescalate/features.py`, `trajescalate/crc.py`: the feature and calibration code used in
   the experiments.

@@ -47,8 +47,18 @@ MATH, with Qwen2.5-7B-Instruct as the small model and Qwen2.5-32B-Instruct-AWQ a
 | Geometry | 40.8% | 115 | 72.2% | 5.8% | 0.68 |
 | Logit statistics | 49.8% | 407 | 71.4% | 5.8% | 0.79 |
 
-Always small: 68.6%. Always large: 71.4%. Details, other alphas and caveats are in
-`results/math/RESULTS.md`. MMLU-Pro is running.
+Always small: 68.6%. Always large: 71.4%.
+
+MMLU-Pro (3,032 test questions, alpha 0.05). The small model is wrong on 45% of these, so most
+requests have to go to the large model:
+
+| Features | Escalated | Small tokens before escalating | Accuracy | Unrescued errors | Compute vs always-large |
+|---|---|---|---|---|---|
+| Geometry | 73.7% | 70 | 64.3% | 5.0% | 0.88 |
+| Logit statistics | 76.1% | 99 | 64.2% | 5.5% | 0.89 |
+
+Always small: 54.5%. Always large: 66.2%. Details, other alphas and caveats are in
+`results/RESULTS.md`.
 
 `runs/smoke/` holds the laptop smoke run (Qwen2.5-0.5B). It only shows that every step runs.
 
@@ -69,9 +79,11 @@ python -m escalate.evaluate runs/math math
 python -m escalate.export runs/math math --group geom --out product/math_geom
 ```
 
+MMLU-Pro uses the same commands with `splits/mmlu_pro/...` and `mmlu_pro`, and the PCA basis fit on MATH.
+
 ## Not done yet
 
 - Baselines: semantic entropy, self-consistency, P(True), prompt-only router, FrugalGPT, AutoMix,
   Hybrid LLM, CALM-style exit, LLM-Check probe, Chain-of-Embedding.
-- MMLU-Pro run, AIME stress test, ablations, figures.
+- AIME stress test, ablations, figures.
 - A prompt-only probe as a baseline for the early checkpoints.

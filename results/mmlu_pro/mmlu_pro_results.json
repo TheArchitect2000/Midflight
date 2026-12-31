@@ -1,0 +1,198 @@
+{
+ "both/seq/0.01": {
+  "unrescued": 0.008905013192612138,
+  "escalation_rate": 0.899736147757256,
+  "accuracy": 0.6599604221635884,
+  "gap_recovered": 0.9802816901408451,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 39.96480938416422,
+  "tau": 0.32665617593974766,
+  "mean_risk": 0.009940633245382587,
+  "frac_above_alpha": 0.47
+ },
+ "both/end_only/0.01": {
+  "unrescued": 0.006926121372031662,
+  "escalation_rate": 0.8898416886543535,
+  "accuracy": 0.6599604221635884,
+  "gap_recovered": 0.9802816901408451,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.16992929550206606
+ },
+ "both/seq/0.05": {
+  "unrescued": 0.047493403693931395,
+  "escalation_rate": 0.7450527704485488,
+  "accuracy": 0.6454485488126649,
+  "gap_recovered": 0.8563380281690138,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 49.055334218680834,
+  "tau": 0.4717585814372958,
+  "mean_risk": 0.0495910290237467,
+  "frac_above_alpha": 0.44
+ },
+ "both/end_only/0.05": {
+  "unrescued": 0.061675461741424804,
+  "escalation_rate": 0.6741424802110818,
+  "accuracy": 0.6408311345646438,
+  "gap_recovered": 0.8169014084507041,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.34076082525843016
+ },
+ "both/seq/0.1": {
+  "unrescued": 0.09762532981530343,
+  "escalation_rate": 0.6045514511873351,
+  "accuracy": 0.6299472295514512,
+  "gap_recovered": 0.7239436619718311,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 55.93453355155483,
+  "tau": 0.5608784706621731,
+  "mean_risk": 0.09864445910290237,
+  "frac_above_alpha": 0.36
+ },
+ "both/end_only/0.1": {
+  "unrescued": 0.10817941952506596,
+  "escalation_rate": 0.5465039577836411,
+  "accuracy": 0.6325857519788918,
+  "gap_recovered": 0.7464788732394362,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.4441662240167171
+ },
+ "geom/seq/0.01": {
+  "unrescued": 0.008905013192612138,
+  "escalation_rate": 0.9040237467018469,
+  "accuracy": 0.6602902374670184,
+  "gap_recovered": 0.9830985915492954,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 38.60780736957315,
+  "tau": 0.33530404054647406,
+  "mean_risk": 0.009927440633245382,
+  "frac_above_alpha": 0.51
+ },
+ "geom/end_only/0.01": {
+  "unrescued": 0.006596306068601583,
+  "escalation_rate": 0.8964379947229552,
+  "accuracy": 0.6599604221635884,
+  "gap_recovered": 0.9802816901408451,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.16589066630011023
+ },
+ "geom/seq/0.05": {
+  "unrescued": 0.049802110817941954,
+  "escalation_rate": 0.7371372031662269,
+  "accuracy": 0.6431398416886543,
+  "gap_recovered": 0.8366197183098589,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 48.55123042505593,
+  "tau": 0.4830774876333496,
+  "mean_risk": 0.049670184696569926,
+  "frac_above_alpha": 0.49
+ },
+ "geom/end_only/0.05": {
+  "unrescued": 0.06299472295514512,
+  "escalation_rate": 0.6751319261213721,
+  "accuracy": 0.6411609498680739,
+  "gap_recovered": 0.8197183098591553,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.3450684028416156
+ },
+ "geom/seq/0.1": {
+  "unrescued": 0.09828496042216359,
+  "escalation_rate": 0.5992744063324539,
+  "accuracy": 0.6292875989445911,
+  "gap_recovered": 0.7183098591549298,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 55.70500825536599,
+  "tau": 0.5646429932199614,
+  "mean_risk": 0.098410290237467,
+  "frac_above_alpha": 0.39
+ },
+ "geom/end_only/0.1": {
+  "unrescued": 0.11015831134564644,
+  "escalation_rate": 0.5491424802110818,
+  "accuracy": 0.6319261213720316,
+  "gap_recovered": 0.7408450704225349,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.4445746920426051
+ },
+ "logit/seq/0.01": {
+  "unrescued": 0.010554089709762533,
+  "escalation_rate": 0.9228232189973615,
+  "accuracy": 0.6576517150395779,
+  "gap_recovered": 0.9605633802816903,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 38.976411722659044,
+  "tau": 0.42516697063683456,
+  "mean_risk": 0.01016820580474934,
+  "frac_above_alpha": 0.5
+ },
+ "logit/end_only/0.01": {
+  "unrescued": 0.008245382585751979,
+  "escalation_rate": 0.9046833773087071,
+  "accuracy": 0.6589709762532981,
+  "gap_recovered": 0.9718309859154928,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.20978788089463787
+ },
+ "logit/seq/0.05": {
+  "unrescued": 0.055408970976253295,
+  "escalation_rate": 0.7608839050131926,
+  "accuracy": 0.6424802110817942,
+  "gap_recovered": 0.8309859154929577,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 50.628521889900306,
+  "tau": 0.49531385838710795,
+  "mean_risk": 0.05032321899736148,
+  "frac_above_alpha": 0.5
+ },
+ "logit/end_only/0.05": {
+  "unrescued": 0.05441952506596306,
+  "escalation_rate": 0.7450527704485488,
+  "accuracy": 0.6437994722955145,
+  "gap_recovered": 0.8422535211267602,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.35587055116613053
+ },
+ "logit/seq/0.1": {
+  "unrescued": 0.09993403693931398,
+  "escalation_rate": 0.633245382585752,
+  "accuracy": 0.6269788918205804,
+  "gap_recovered": 0.698591549295774,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 60.38333333333333,
+  "tau": 0.5387528204263814,
+  "mean_risk": 0.09941952506596305,
+  "frac_above_alpha": 0.44
+ },
+ "logit/end_only/0.1": {
+  "unrescued": 0.10718997361477572,
+  "escalation_rate": 0.6101583113456465,
+  "accuracy": 0.6299472295514512,
+  "gap_recovered": 0.7239436619718311,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0,
+  "tau": 0.4438657750891417
+ },
+ "always_small": {
+  "unrescued": 0.45481530343007914,
+  "escalation_rate": 0.0,
+  "accuracy": 0.5451846965699209,
+  "gap_recovered": 0.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 0.0
+ },
+ "always_large": {
+  "unrescued": 0.0,
+  "escalation_rate": 1.0,
+  "accuracy": 0.662269129287599,
+  "gap_recovered": 1.0,
+  "cost_vs_always_large": NaN,
+  "mean_escalation_tokens": 32.0
+ }
+}
