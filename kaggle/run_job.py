@@ -33,6 +33,11 @@ JOBS = {
     "fastmath_resume": [("gen", MATH, None), ("feat", MATH, None)],
     # the product probe inside a token-by-token generation loop, against the offline numbers
     "livecheck": [("live", "live", 50)],
+    # inputs of the baselines: state of the last prompt token (needs the splits only) and P(True), which
+    # needs the answers of fastmath / fastmmlu attached (PREV= or RUNS=)
+    "prompts": [("prompt", MATH, None), ("prompt", MMLU, None)],
+    "verbalmath": [("verbal", ["math/dev", "math/cal", "math/test"], None)],
+    "verbalmmlu": [("verbal", ["mmlu_pro/dev", "mmlu_pro/cal", "mmlu_pro/test"], None)],
 }
 
 LARGE_MODEL = os.environ.get("LARGE_MODEL", "Qwen/Qwen2.5-32B-Instruct-AWQ")
@@ -90,11 +95,14 @@ def main():
 
     if any(m == "feat" for m, _, _ in JOBS[job]) and not os.path.exists(os.path.join(out, "pca.npz")):
         sys.exit("pca.npz not found: attach the earlier runs (PREV= or RUNS=) before a feat step")
+    for sp in (sp for m, split, _ in JOBS[job] if m == "verbal" for sp in split):
+        if not os.path.exists(os.path.join(out, sp.replace("/", "_") + ".small.jsonl")):
+            sys.exit(f"answers for {sp} not found: attach the earlier runs (PREV= or RUNS=) before a verbal step")
 
     large = any(mode == "large" for mode, _, _ in JOBS[job])
     if large:
         server = start_vllm()
-    elif any(mode in ("gen", "live") for mode, _, _ in JOBS[job]):
+    elif any(mode in ("gen", "live", "prompt", "verbal") for mode, _, _ in JOBS[job]):
         # the transformers that vllm pins loads the 7B model on two T4s; the newest one failed with a CUDA driver error
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm", "datasets>=3.0"], check=True)
         if any(mode == "live" for mode, _, _ in JOBS[job]):
@@ -111,12 +119,13 @@ def main():
         if mode == "sample" and os.path.exists(os.path.join(out, "pca.npz")):
             print("pca.npz already there, skipping the sample step", flush=True)
             continue
-        if mode in ("gen", "feat"):
+        if mode in ("gen", "feat", "prompt", "verbal"):
             specs = []
             for sp in split:
                 path, _, k = sp.partition(":")
                 specs.append(f"splits/{path}.jsonl" + (f":{k}" if k else ""))
-            cmd = [sys.executable, "-m", "escalate.fasttrace", mode, *specs, "--out-dir", out]
+            step = {"prompt": ["escalate.prompt_states"], "verbal": ["escalate.verbal"]}.get(mode, ["escalate.fasttrace", mode])
+            cmd = [sys.executable, "-m", *step, *specs, "--out-dir", out]
         elif mode == "live":
             cmd = [sys.executable, "-m", "escalate.livecheck", "live", "--n", str(n),
                    "--out", os.path.join(out, "livecheck.json")]
