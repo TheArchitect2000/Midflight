@@ -56,6 +56,9 @@ def last_states(model, prompts, pad_id, device, batch_tokens=16000):
         h = model(input_ids=ids.to(device), attention_mask=mask.to(device), use_cache=False).last_hidden_state
         for b, i in enumerate(batch):
             out[i] = h[b, -1].to(torch.float16).cpu().numpy()
+        del h
+        if device == "mps":                      # without this the MPS cache grows until the machine swaps
+            torch.mps.empty_cache()
         batch.clear()
 
     for i in order:
@@ -72,6 +75,7 @@ def main():
     ap.add_argument("--out-dir", default="runs")
     ap.add_argument("--model", default=None)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--batch-tokens", type=int, default=16000, help="use about 3000 on a 24 GB laptop")
     args = ap.parse_args()
     cfg = SMOKE if args.smoke else RunConfig()
     device = pick_device()
@@ -88,7 +92,8 @@ def main():
             print(out, "already there, skipping", flush=True)
             continue
         t0 = time.time()
-        states = last_states(model, [chat_ids(tok, e) for e in examples], tok.pad_token_id, device)
+        states = last_states(model, [chat_ids(tok, e) for e in examples], tok.pad_token_id, device,
+                             args.batch_tokens)
         np.savez(out, states=states, ids=np.array([e["id"] for e in examples]))
         print(f"{len(examples)} prompts in {time.time() - t0:.0f} s -> {out}", flush=True)
 
