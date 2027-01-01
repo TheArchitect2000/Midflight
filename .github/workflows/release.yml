@@ -13,7 +13,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e ".[dev]"
-      - run: pytest -q tests/product
+      - run: python -m pytest -q tests/product
 
   docker:
     needs: test
