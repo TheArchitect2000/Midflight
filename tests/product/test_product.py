@@ -135,6 +135,8 @@ def test_grader():
 
 
 def test_server(tmp_path):
+    pytest.importorskip("fastapi")
+    pytest.importorskip("httpx")
     from fastapi.testclient import TestClient
     from midflight.server import create_app
     r = router(tmp_path, tau=-1.0, large=FakeLarge())
