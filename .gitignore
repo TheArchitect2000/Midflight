@@ -6,3 +6,4 @@ __pycache__/
 .DS_Store
 kaggle/build/
 kaggle_local/
+midflight.egg-info/

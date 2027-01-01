@@ -3,7 +3,7 @@
 Each row is a score for "the small model's answer will be wrong". It becomes an escalation rule through
 the same conformal risk control step, so rows differ only in the signal and in when it is read.
 
-  geom, logit, both  the feature sets of the paper, read at every checkpoint
+  geom, logit, both  the benchmark feature sets, read at every checkpoint
   entropy, seqlik    one output statistic (mean entropy, mean log-prob), read at every checkpoint
   last               the last state alone, i.e. a standard single-state probe
   first              the first generated state alone
@@ -41,7 +41,7 @@ START = "0"        # name of a decision taken before the first generated token
 
 
 def feature_columns(names, kind):
-    """Column indices for a feature set; the three sets of the paper plus the ablations."""
+    """Column indices for a feature set; the three benchmark sets plus the ablations."""
     if kind in ("geom", "logit", "both"):
         return columns(names, kind)
     geom = columns(names, "geom")

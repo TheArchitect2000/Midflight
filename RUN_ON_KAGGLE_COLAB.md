@@ -22,7 +22,7 @@ Runtime > Change runtime type > A100 (paid) or T4 (free). Write to Google Drive 
 ```
 from google.colab import drive; drive.mount('/content/drive')
 !git clone <your private repo> code && cd code && pip install -q -r requirements.txt
-!cd code && python -m escalate.trace trace splits/math/train.jsonl --out-dir /content/drive/MyDrive/icml_runs
+!cd code && python -m escalate.trace trace splits/math/train.jsonl --out-dir /content/drive/MyDrive/midflight_runs
 ```
 
 ## Inputs of the baselines

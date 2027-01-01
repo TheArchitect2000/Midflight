@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "midflight"
+version = "0.1.0"
+description = "Flag answers your small LLM is about to get wrong, and send them to your large model, a reviewer or a fallback, under an error limit you choose."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [{name = "Fides Innova"}]
+dependencies = ["torch>=2.5", "transformers>=4.46", "scikit-learn>=1.5", "numpy>=1.26", "joblib>=1.3"]
+
+[project.urls]
+Homepage = "https://fidesinnova.io/midflight"
+Source = "https://github.com/TheArchitect2000/Midflight"
+
+[tool.setuptools]
+packages = ["midflight"]
+
+[tool.setuptools.package-dir]
+midflight = "live/trajescalate"

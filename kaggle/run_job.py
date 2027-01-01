@@ -1,4 +1,4 @@
-"""Kaggle runner for the ICML trace runs.
+"""Kaggle runner for the benchmark trace runs.
 
 Runs a list of steps (PCA sample, then trace splits) inside one Kaggle session and stops
 launching work before the session limit, so everything finished so far is kept in
