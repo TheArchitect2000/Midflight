@@ -9,7 +9,7 @@ description = "An LLM router that switches from your small model to your large m
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
-authors = [{name = "Fides Innova"}]
+authors = [{name = "Fides Trust · Solutions and Products"}]
 keywords = ["llm", "llm-router", "model-routing", "inference", "cost-optimization", "conformal-prediction"]
 classifiers = [
   "Programming Language :: Python :: 3",
