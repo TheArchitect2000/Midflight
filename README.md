@@ -132,7 +132,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-`escalate/` holds the probe training and evaluation pipeline ([docs/benchmarks.md](docs/benchmarks.md)).
+`escalate/` holds the probe training and evaluation pipeline.
 
 ## Support
 
