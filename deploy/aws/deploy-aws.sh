@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Deploy Midflight to one private GPU instance in your AWS account.
+# Please contact us before you use this script: https://fidesinnova.io/contact.html
 #
 #   LARGE_BASE_URL=https://api.openai.com/v1 LARGE_MODEL=gpt-4.1 ./deploy-aws.sh
 #

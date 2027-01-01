@@ -91,6 +91,8 @@ Any `*_API_KEY` can be given as a file instead: `LARGE_API_KEY_FILE`, `MIDFLIGHT
 
 ## AWS
 
+Please [contact us](https://fidesinnova.io/contact.html) before you use the AWS script.
+
 `deploy/aws/deploy-aws.sh` creates one GPU instance (default `g6.xlarge`) in your account with the
 container running, a security group with no inbound rules, an encrypted disk, and Secrets Manager
 secrets for the keys. You reach it through Systems Manager port forwarding. It prints the hourly price
