@@ -4,13 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "midflight"
-version = "0.1.0"
-description = "Flag answers your small LLM is about to get wrong, and send them to your large model, a reviewer or a fallback, under an error limit you choose."
+version = "0.2.0"
+description = "An LLM router that switches from your small model to your large model in the middle of an answer, keeping wrong answers under a limit you choose."
 readme = "README.md"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 requires-python = ">=3.10"
 authors = [{name = "Fides Innova"}]
+keywords = ["llm", "llm-router", "model-routing", "inference", "cost-optimization", "conformal-prediction"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = ["torch>=2.5", "transformers>=4.46", "scikit-learn>=1.5", "numpy>=1.26", "joblib>=1.3"]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8", "httpx>=0.27", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+midflight = "midflight.cli:main"
 
 [project.urls]
 Homepage = "https://fidesinnova.io/midflight"
@@ -19,5 +33,5 @@ Source = "https://github.com/TheArchitect2000/Midflight"
 [tool.setuptools]
 packages = ["midflight"]
 
-[tool.setuptools.package-dir]
-midflight = "live/trajescalate"
+[tool.setuptools.package-data]
+midflight = ["probes/*.joblib"]

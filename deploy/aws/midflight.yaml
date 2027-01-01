@@ -1,0 +1,162 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Midflight on one private GPU instance. No inbound ports are open; connect with AWS Systems
+  Manager port forwarding. The instance is billed by the hour while it runs: delete the stack
+  (./destroy-aws.sh) when you are done.
+
+Parameters:
+  InstanceType:
+    Type: String
+    Default: g6.xlarge
+    AllowedValues: [g6.xlarge, g6.2xlarge, g5.xlarge, g5.2xlarge, g6e.xlarge]
+    Description: GPU instance. g6.xlarge (NVIDIA L4, 24 GB) fits a 7B model in bf16.
+  ImageUri:
+    Type: String
+    Default: ghcr.io/thearchitect2000/midflight:0.2.0
+  SmallModel:
+    Type: String
+    Default: ""
+    Description: Hugging Face model id; empty means the model the probe was trained for.
+  Probe:
+    Type: String
+    Default: qwen2.5-7b-math
+  Alpha:
+    Type: String
+    Default: "0.05"
+  OnFlag:
+    Type: String
+    Default: forward
+    AllowedValues: [forward, flag]
+  LargeBaseUrl:
+    Type: String
+    Default: ""
+    Description: OpenAI-compatible base URL of your large model, e.g. https://api.openai.com/v1
+  LargeModel:
+    Type: String
+    Default: ""
+  LargeKeySecretArn:
+    Type: String
+    Default: ""
+    Description: Secrets Manager ARN holding the large model's API key (empty if none).
+  ServiceKeySecretArn:
+    Type: String
+    Description: Secrets Manager ARN holding the API key clients must send to Midflight.
+  HfTokenSecretArn:
+    Type: String
+    Default: ""
+    Description: Secrets Manager ARN holding a Hugging Face token, for gated models (empty if none).
+  VolumeSize:
+    Type: Number
+    Default: 100
+    MinValue: 60
+  SubnetId:
+    Type: String
+    Default: ""
+    Description: Subnet with outbound internet access; empty means a default-VPC subnet.
+  VpcId:
+    Type: String
+    Default: ""
+    Description: VPC of SubnetId; needed only when SubnetId is set.
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-ubuntu-22.04/latest/ami-id
+    Description: AWS Deep Learning Base AMI (NVIDIA driver, Docker and the NVIDIA container toolkit).
+
+Conditions:
+  HasLargeKey: !Not [!Equals [!Ref LargeKeySecretArn, ""]]
+  HasHfToken: !Not [!Equals [!Ref HfTokenSecretArn, ""]]
+  HasSubnet: !Not [!Equals [!Ref SubnetId, ""]]
+  HasVpc: !Not [!Equals [!Ref VpcId, ""]]
+
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: read-midflight-secrets
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource:
+                  - !Ref ServiceKeySecretArn
+                  - !If [HasLargeKey, !Ref LargeKeySecretArn, !Ref ServiceKeySecretArn]
+                  - !If [HasHfToken, !Ref HfTokenSecretArn, !Ref ServiceKeySecretArn]
+      Tags: [{Key: app, Value: midflight}]
+
+  Profile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref Role]
+
+  NoInbound:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Midflight - no inbound access; outbound only
+      VpcId: !If [HasVpc, !Ref VpcId, !Ref "AWS::NoValue"]
+      Tags: [{Key: app, Value: midflight}]
+
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref AmiId
+      IamInstanceProfile: !Ref Profile
+      SecurityGroupIds: [!GetAtt NoInbound.GroupId]
+      SubnetId: !If [HasSubnet, !Ref SubnetId, !Ref "AWS::NoValue"]
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: {VolumeSize: !Ref VolumeSize, VolumeType: gp3, Encrypted: true, DeleteOnTermination: true}
+      Tags:
+        - {Key: Name, Value: !Sub "${AWS::StackName}"}
+        - {Key: app, Value: midflight}
+      UserData:
+        Fn::Base64: !Sub
+          - |
+            #!/bin/bash
+            set -euo pipefail
+            exec > /var/log/midflight-setup.log 2>&1
+            REGION=${AWS::Region}
+            mkdir -p /opt/midflight/hf /opt/midflight/secrets
+            getsecret() { aws secretsmanager get-secret-value --region "$REGION" --secret-id "$1" --query SecretString --output text; }
+            getsecret "${ServiceKeySecretArn}" > /opt/midflight/secrets/midflight_api_key
+            EXTRA=""
+            if [ -n "${LargeKeySecretArn}" ]; then
+              getsecret "${LargeKeySecretArn}" > /opt/midflight/secrets/large_api_key
+              EXTRA="$EXTRA -e LARGE_API_KEY_FILE=/run/secrets/large_api_key"
+            fi
+            if [ -n "${HfTokenSecretArn}" ]; then
+              getsecret "${HfTokenSecretArn}" > /opt/midflight/secrets/hf_token
+              EXTRA="$EXTRA -e HF_TOKEN_PATH=/run/secrets/hf_token"
+            fi
+            chown -R 1000:1000 /opt/midflight
+            chmod 600 /opt/midflight/secrets/*
+            docker pull "${ImageUri}"
+            docker run -d --name midflight --restart unless-stopped --gpus all \
+              -p 127.0.0.1:8000:8000 \
+              -v /opt/midflight/hf:/data/hf -v /opt/midflight/secrets:/run/secrets:ro \
+              -e SMALL_MODEL="${SmallModel}" -e PROBE="${Probe}" -e ALPHA="${Alpha}" -e ON_FLAG="${OnFlag}" \
+              -e LARGE_BASE_URL="${LargeBaseUrl}" -e LARGE_MODEL="${LargeModel}" \
+              -e MIDFLIGHT_API_KEY_FILE=/run/secrets/midflight_api_key $EXTRA \
+              "${ImageUri}"
+            echo "midflight container started"
+          - {}
+
+Outputs:
+  InstanceId:
+    Value: !Ref Instance
+  Connect:
+    Description: Forward the private endpoint to localhost:8000 (needs the Session Manager plugin)
+    Value: !Sub "aws ssm start-session --region ${AWS::Region} --target ${Instance} --document-name AWS-StartPortForwardingSession --parameters portNumber=8000,localPortNumber=8000"

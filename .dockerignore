@@ -1,0 +1,13 @@
+.git
+.venv
+runs
+results
+escalate
+kaggle
+live
+splits
+pcas
+tests
+docs
+*.egg-info
+__pycache__
