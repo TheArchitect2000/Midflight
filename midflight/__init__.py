@@ -1,4 +1,4 @@
-"""Midflight: an LLM router that switches from your small model to your large model in the
+"""MidFlight: an LLM router that switches from your small model to your large model in the
 middle of an answer, keeping wrong answers under a limit you choose."""
 from .crc import choose_tau
 from .fallback import OpenAICompatible

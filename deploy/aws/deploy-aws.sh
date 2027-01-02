@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy Midflight to one private GPU instance in your AWS account.
+# Deploy MidFlight to one private GPU instance in your AWS account.
 # Please contact us before you use this script: https://fidesinnova.io/contact.html
 #
 #   LARGE_BASE_URL=https://api.openai.com/v1 LARGE_MODEL=gpt-4.1 ./deploy-aws.sh
@@ -42,7 +42,7 @@ esac
 
 cat <<MSG
 
-Midflight will be deployed to:
+MidFlight will be deployed to:
   account $ACCOUNT, region $REGION, stack $STACK_NAME
   instance $INSTANCE_TYPE, $PRICE per hour on demand (us-east-1 price; other regions differ)
   plus a 100 GB disk (about \$8 per month) and Secrets Manager (\$0.40 per secret per month)
@@ -100,7 +100,7 @@ Done. The server downloads the small model on first start (5 to 10 minutes for a
      -H "Content-Type: application/json" \\
      -d '{"model":"midflight","messages":[{"role":"user","content":"What is 17 * 23?"}]}'
 
-Your Midflight API key is stored in Secrets Manager as $STACK_NAME/midflight-api-key:
+Your MidFlight API key is stored in Secrets Manager as $STACK_NAME/midflight-api-key:
    export MIDFLIGHT_API_KEY=\$(aws secretsmanager get-secret-value --region $REGION --secret-id $STACK_NAME/midflight-api-key --query SecretString --output text)
 
 Remove everything when you are done:  ./destroy-aws.sh

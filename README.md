@@ -1,10 +1,10 @@
-# Midflight
+# MidFlight
 
 An LLM router that switches from a small model to a large model in the middle of an answer.
 
-Midflight runs your self-hosted open-weight small model and reads one layer of its hidden state at
+MidFlight runs your self-hosted open-weight small model and reads one layer of its hidden state at
 checkpoints while it writes (32, 64, 128 and 256 tokens, and the end). A probe estimates the chance that
-the answer will be wrong. When that passes a threshold, Midflight stops the small model and sends the
+the answer will be wrong. When that passes a threshold, MidFlight stops the small model and sends the
 request to your large model, or returns it flagged so you can send it to a person or a fallback.
 Thresholds are set by calibration on your own labelled requests, for an error limit you choose.
 

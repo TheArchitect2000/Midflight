@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  Midflight on one private GPU instance. No inbound ports are open; connect with AWS Systems
+  MidFlight on one private GPU instance. No inbound ports are open; connect with AWS Systems
   Manager port forwarding. The instance is billed by the hour while it runs: delete the stack
   (./destroy-aws.sh) when you are done.
 
@@ -40,7 +40,7 @@ Parameters:
     Description: Secrets Manager ARN holding the large model's API key (empty if none).
   ServiceKeySecretArn:
     Type: String
-    Description: Secrets Manager ARN holding the API key clients must send to Midflight.
+    Description: Secrets Manager ARN holding the API key clients must send to MidFlight.
   HfTokenSecretArn:
     Type: String
     Default: ""

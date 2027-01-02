@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove a Midflight deployment: the stack (instance, disk, role, security group) and its secrets.
+# Remove a MidFlight deployment: the stack (instance, disk, role, security group) and its secrets.
 set -euo pipefail
 STACK_NAME=${STACK_NAME:-midflight}
 REGION=${AWS_REGION:-$(aws configure get region || true)}

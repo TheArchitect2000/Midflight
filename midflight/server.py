@@ -26,7 +26,7 @@ def create_app(router_factory, model_name="midflight", api_key=None):
     from fastapi import FastAPI, HTTPException, Request
     from fastapi.responses import JSONResponse, PlainTextResponse
 
-    app = FastAPI(title="Midflight", version=__import__("midflight").__version__)
+    app = FastAPI(title="MidFlight", version=__import__("midflight").__version__)
     state = {"router": None, "error": None}
     lock = threading.Lock()
     counts = {"small": 0, "large": 0, "flagged": 0, "errors": 0, "small_tokens": 0}

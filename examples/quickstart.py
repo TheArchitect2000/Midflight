@@ -1,4 +1,4 @@
-"""Answer one question with Midflight.
+"""Answer one question with MidFlight.
 
     pip install midflight
     python examples/quickstart.py "Find the remainder when 2^100 is divided by 7."

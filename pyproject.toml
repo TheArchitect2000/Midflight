@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "midflight"
+name = "MidFlight"
 version = "0.2.0"
 description = "An LLM router that switches from your small model to your large model in the middle of an answer, keeping wrong answers under a limit you choose."
 readme = "README.md"
@@ -28,7 +28,7 @@ midflight = "midflight.cli:main"
 
 [project.urls]
 Homepage = "https://fidesinnova.io/midflight"
-Source = "https://github.com/TheArchitect2000/Midflight"
+Source = "https://github.com/TheArchitect2000/MidFlight"
 
 [tool.setuptools]
 packages = ["midflight"]
