@@ -12,7 +12,7 @@ Parameters:
     Description: GPU instance. g6.xlarge (NVIDIA L4, 24 GB) fits a 7B model in bf16.
   ImageUri:
     Type: String
-    Default: ghcr.io/thearchitect2000/midflight:0.2.0
+    Default: ghcr.io/thearchitect2000/midflight:0.2.1
   SmallModel:
     Type: String
     Default: ""

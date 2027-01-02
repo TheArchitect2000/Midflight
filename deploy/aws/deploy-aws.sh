@@ -11,7 +11,7 @@
 #   PROBE           default qwen2.5-7b-math          SMALL_MODEL  default: the probe's model
 #   ALPHA           default 0.05                     ON_FLAG      forward (default) or flag
 #   LARGE_BASE_URL, LARGE_MODEL   your large model (OpenAI-compatible); needed for ON_FLAG=forward
-#   IMAGE_URI       default ghcr.io/thearchitect2000/midflight:0.2.0
+#   IMAGE_URI       default ghcr.io/thearchitect2000/midflight:0.2.1
 #   HF_TOKEN        only for gated Hugging Face models
 #
 # It creates: one EC2 GPU instance with an encrypted disk, a security group with no inbound rules,
@@ -25,7 +25,7 @@ REGION=${AWS_REGION:-$(aws configure get region || true)}
 REGION=${REGION:-us-east-1}
 INSTANCE_TYPE=${INSTANCE_TYPE:-g6.xlarge}
 ON_FLAG=${ON_FLAG:-forward}
-IMAGE_URI=${IMAGE_URI:-ghcr.io/thearchitect2000/midflight:0.2.0}
+IMAGE_URI=${IMAGE_URI:-ghcr.io/thearchitect2000/midflight:0.2.1}
 
 command -v aws >/dev/null || { echo "Install the AWS CLI first: https://aws.amazon.com/cli/"; exit 1; }
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text) || { echo "AWS CLI is not signed in (aws configure / aws sso login)"; exit 1; }

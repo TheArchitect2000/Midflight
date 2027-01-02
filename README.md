@@ -42,7 +42,7 @@ loaded. Use `on_flag="flag"` instead of a large model to get flagged requests ba
 docker run --gpus all -p 8000:8000 -v midflight-hf:/data/hf \
   -e LARGE_BASE_URL=https://api.openai.com/v1 -e LARGE_MODEL=gpt-4.1 \
   -e LARGE_API_KEY=... -e MIDFLIGHT_API_KEY=choose-a-key \
-  ghcr.io/thearchitect2000/midflight:0.2.0
+  ghcr.io/thearchitect2000/midflight:0.2.1
 ```
 
 The small model downloads to `/data/hf` on first start; keep that volume between runs. Then call it

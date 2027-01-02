@@ -7,4 +7,4 @@ from .runtime import Probe, StateRecorder
 
 __all__ = ["Router", "Result", "Probe", "StateRecorder", "OpenAICompatible", "load_probe",
            "BUILTIN_PROBES", "choose_tau"]
-__version__ = "0.2.0"
+__version__ = "0.2.1"

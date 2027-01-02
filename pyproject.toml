@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "MidFlight"
-version = "0.2.0"
+version = "0.2.1"
 description = "An LLM router that switches from your small model to your large model in the middle of an answer, keeping wrong answers under a limit you choose."
 readme = "README.md"
 license = "Apache-2.0"
